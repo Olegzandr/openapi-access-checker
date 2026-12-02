@@ -1,0 +1,9 @@
+{
+  "roles": ["booker", "viewer"],
+  "defaultDeny": 403,
+  "operations": {
+    "readRoom": {"booker": 200},
+    "reserveRoom": {"booker": 201},
+    "cancelBooking": {"booker": 204}
+  }
+}

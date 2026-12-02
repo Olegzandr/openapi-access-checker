@@ -1,0 +1,33 @@
+{
+  "observations": [
+    {
+      "role": "member",
+      "method": "PATCH",
+      "url": "http://testserver/api/documents/1/",
+      "ownership": "own",
+      "grants": [],
+      "status": 200
+    },
+    {
+      "role": "member",
+      "method": "PATCH",
+      "url": "http://testserver/api/documents/1/",
+      "ownership": "other",
+      "grants": [
+        "view_document"
+      ],
+      "status": 403
+    },
+    {
+      "role": "member",
+      "method": "PATCH",
+      "url": "http://testserver/api/documents/1/",
+      "ownership": "other",
+      "grants": [
+        "change_document",
+        "view_document"
+      ],
+      "status": 200
+    }
+  ]
+}

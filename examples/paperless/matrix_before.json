@@ -1,0 +1,16 @@
+{
+  "roles": [
+    "member"
+  ],
+  "defaultDeny": 403,
+  "operations": {
+    "partialUpdateDocument": {
+      "member": 200
+    }
+  },
+  "ownerOnly": {
+    "partialUpdateDocument": [
+      "member"
+    ]
+  }
+}

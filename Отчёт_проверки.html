@@ -1,0 +1,408 @@
+<!doctype html>
+<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Проверка прав доступа к операциям HTTP API</title><style>
+* { box-sizing: border-box }
+:root { color-scheme: light; font-family: "Segoe UI", Arial, sans-serif; color: #172e35; background: #f3f6f5 }
+body { margin: 0; line-height: 1.5 }
+main { max-width: 1032px; margin: auto; padding: 48px 32px 72px }
+h1, h2, h3, p { margin: 0 }
+h1 { max-width: 800px; font-size: clamp(2rem, 5vw, 3.3rem); line-height: 1.06; letter-spacing: -.045em }
+h2 { font-size: 1.6rem; line-height: 1.2; letter-spacing: -.025em }
+h3 { font-size: 1rem }
+header { border-top: 5px solid #14645c; padding-top: 24px }
+.lead { margin: 18px 0 24px; font-size: 1.12rem; max-width: 780px }
+.summary { overflow-x: auto; background: white; border: 1px solid #cdd9d7; border-radius: 6px }
+table { border-collapse: collapse; width: 100%; font-variant-numeric: tabular-nums }
+th, td { padding: 11px 16px; text-align: right; border-bottom: 1px solid #e1e9e7; white-space: nowrap }
+th { font-size: .83rem; color: #415b60; font-weight: 600 }
+th:first-child, td:first-child { text-align: left }
+thead, tfoot { background: #e8efed }
+tfoot td { font-weight: 650; border: 0 }
+a { color: #075d58; text-underline-offset: .15em }
+.run { margin-top: 38px; scroll-margin-top: 16px }
+.intro { margin: 6px 0 14px; color: #455e63 }
+.case { margin: 10px 0; padding: 15px 18px; border: 1px solid #ccd9d7; background: white; border-radius: 5px }
+.attention { border-left: 4px solid #ab502c }
+.invalid { border-left-color: #9c720a }
+.case-head { display: flex; flex-wrap: wrap; align-items: baseline; gap: 5px 16px }
+code, pre { font-family: Consolas, "Courier New", monospace; overflow-wrap: anywhere }
+.route { color: #485e61; font-size: .88rem }
+.status { font-size: .84rem; font-weight: 650; color: #874322 }
+.invalid .status { color: #75530d }
+.fields { display: flex; flex-wrap: wrap; gap: 12px 30px; margin: 15px 0 10px; font-size: .94rem }
+.fields div { min-width: 88px }
+dt { color: #496065; font-size: .8rem }
+dd { margin: 1px 0 0; font-weight: 600 }
+.detail { margin: 9px 0 12px; padding-left: 22px }
+.data-label { margin-top: 10px; font-size: .83rem; font-weight: 600; color: #496065 }
+pre { background: #f2f5f4; padding: 10px 12px; margin: 4px 0 0; font-size: .87rem; line-height: 1.4; white-space: pre-wrap }
+summary { cursor: pointer; color: #145f59 }
+summary:focus-visible, a:focus-visible { outline: 2px solid #1754a0; outline-offset: 3px }
+.matches { padding: 10px 1px 0 }
+.matches > summary { font-weight: 600 }
+.matches .case { margin-left: 14px }
+.matches .case > summary { color: #203d41 }
+@media (max-width: 620px) {
+  main { padding: 24px 14px 42px }
+  th, td { padding: 8px 10px }
+  .case { padding: 12px }
+  .matches .case { margin-left: 0 }
+}
+@media print {
+  :root { background: white }
+  main { padding: 0 }
+  a { color: inherit; text-decoration: none }
+  .case, .summary { break-inside: avoid }
+  h2 { break-after: avoid }
+}
+</style></head>
+<body><main><header><h1>Проверка прав доступа к операциям HTTP API</h1><p class="lead">Исходная проверка дала совпадение в 21 из 21 случаев. По всем прогонам выполнено 84 проверок. Совпадений — 81, расхождений — 2, случаев с ошибкой тестовых данных — 1.</p></header>
+<div class="summary"><table aria-label="Результаты по прогонам"><thead><tr>
+<th scope="col">Прогон</th><th scope="col">Проверок</th><th scope="col">Совпадения</th>
+<th scope="col">Расхождения</th><th scope="col">Ошибки данных</th>
+</tr></thead><tbody><tr><td><a href="#run-1">Исходная проверка</a></td><td>21</td><td>21</td><td>0</td><td>0</td></tr><tr><td><a href="#run-2">Ограничение в приложении</a></td><td>21</td><td>20</td><td>1</td><td>0</td></tr><tr><td><a href="#run-3">Изменение матрицы</a></td><td>21</td><td>20</td><td>1</td><td>0</td></tr><tr><td><a href="#run-4">Ошибка подготовки данных</a></td><td>21</td><td>20</td><td>0</td><td>1</td></tr></tbody><tfoot><tr><td>Итого</td><td>84</td><td>81</td><td>2</td><td>1</td></tr></tfoot></table></div>
+<section class="run" id="run-1"><h2>Исходная проверка</h2><p class="intro">Приложение и матрица работают с исходными правилами.</p><details class="matches"><summary>Совпавшие проверки (21)</summary><details class="case" data-result="match"><summary><code>author</code> · <code>listRequests</code> · <code class="route">GET /requests</code></summary><dl class="fields"><div><dt>Роль</dt><dd><code>author</code></dd></div><div><dt>Ожидалось по матрице</dt><dd>HTTP 200</dd></div><div><dt>Получено</dt><dd>HTTP 200</dd></div><div><dt>Тело по эталону</dt><dd>Совпало</dd></div><div><dt>Состояние по эталону</dt><dd>Совпало</dd></div><div><dt>Результат</dt><dd>Совпадение <code>(match)</code></dd></div></dl><p class="data-label">Фактическое тело ответа</p><pre>{
+  &quot;items&quot;: [
+    {
+      &quot;id&quot;: 101,
+      &quot;status&quot;: &quot;draft&quot;,
+      &quot;title&quot;: &quot;Office paper&quot;
+    },
+    {
+      &quot;id&quot;: 102,
+      &quot;status&quot;: &quot;submitted&quot;,
+      &quot;title&quot;: &quot;Archive access&quot;
+    }
+  ]
+}</pre></details><details class="case" data-result="match"><summary><code>reviewer</code> · <code>listRequests</code> · <code class="route">GET /requests</code></summary><dl class="fields"><div><dt>Роль</dt><dd><code>reviewer</code></dd></div><div><dt>Ожидалось по матрице</dt><dd>HTTP 200</dd></div><div><dt>Получено</dt><dd>HTTP 200</dd></div><div><dt>Тело по эталону</dt><dd>Совпало</dd></div><div><dt>Состояние по эталону</dt><dd>Совпало</dd></div><div><dt>Результат</dt><dd>Совпадение <code>(match)</code></dd></div></dl><p class="data-label">Фактическое тело ответа</p><pre>{
+  &quot;items&quot;: [
+    {
+      &quot;id&quot;: 101,
+      &quot;status&quot;: &quot;draft&quot;,
+      &quot;title&quot;: &quot;Office paper&quot;
+    },
+    {
+      &quot;id&quot;: 102,
+      &quot;status&quot;: &quot;submitted&quot;,
+      &quot;title&quot;: &quot;Archive access&quot;
+    }
+  ]
+}</pre></details><details class="case" data-result="match"><summary><code>observer</code> · <code>listRequests</code> · <code class="route">GET /requests</code></summary><dl class="fields"><div><dt>Роль</dt><dd><code>observer</code></dd></div><div><dt>Ожидалось по матрице</dt><dd>HTTP 200</dd></div><div><dt>Получено</dt><dd>HTTP 200</dd></div><div><dt>Тело по эталону</dt><dd>Совпало</dd></div><div><dt>Состояние по эталону</dt><dd>Совпало</dd></div><div><dt>Результат</dt><dd>Совпадение <code>(match)</code></dd></div></dl><p class="data-label">Фактическое тело ответа</p><pre>{
+  &quot;items&quot;: [
+    {
+      &quot;id&quot;: 101,
+      &quot;status&quot;: &quot;draft&quot;,
+      &quot;title&quot;: &quot;Office paper&quot;
+    },
+    {
+      &quot;id&quot;: 102,
+      &quot;status&quot;: &quot;submitted&quot;,
+      &quot;title&quot;: &quot;Archive access&quot;
+    }
+  ]
+}</pre></details><details class="case" data-result="match"><summary><code>author</code> · <code>getRequest</code> · <code class="route">GET /requests/101</code></summary><dl class="fields"><div><dt>Роль</dt><dd><code>author</code></dd></div><div><dt>Ожидалось по матрице</dt><dd>HTTP 200</dd></div><div><dt>Получено</dt><dd>HTTP 200</dd></div><div><dt>Тело по эталону</dt><dd>Совпало</dd></div><div><dt>Состояние по эталону</dt><dd>Совпало</dd></div><div><dt>Результат</dt><dd>Совпадение <code>(match)</code></dd></div></dl><p class="data-label">Фактическое тело ответа</p><pre>{
+  &quot;id&quot;: 101,
+  &quot;status&quot;: &quot;draft&quot;,
+  &quot;title&quot;: &quot;Office paper&quot;
+}</pre></details><details class="case" data-result="match"><summary><code>reviewer</code> · <code>getRequest</code> · <code class="route">GET /requests/101</code></summary><dl class="fields"><div><dt>Роль</dt><dd><code>reviewer</code></dd></div><div><dt>Ожидалось по матрице</dt><dd>HTTP 200</dd></div><div><dt>Получено</dt><dd>HTTP 200</dd></div><div><dt>Тело по эталону</dt><dd>Совпало</dd></div><div><dt>Состояние по эталону</dt><dd>Совпало</dd></div><div><dt>Результат</dt><dd>Совпадение <code>(match)</code></dd></div></dl><p class="data-label">Фактическое тело ответа</p><pre>{
+  &quot;id&quot;: 101,
+  &quot;status&quot;: &quot;draft&quot;,
+  &quot;title&quot;: &quot;Office paper&quot;
+}</pre></details><details class="case" data-result="match"><summary><code>observer</code> · <code>getRequest</code> · <code class="route">GET /requests/101</code></summary><dl class="fields"><div><dt>Роль</dt><dd><code>observer</code></dd></div><div><dt>Ожидалось по матрице</dt><dd>HTTP 200</dd></div><div><dt>Получено</dt><dd>HTTP 200</dd></div><div><dt>Тело по эталону</dt><dd>Совпало</dd></div><div><dt>Состояние по эталону</dt><dd>Совпало</dd></div><div><dt>Результат</dt><dd>Совпадение <code>(match)</code></dd></div></dl><p class="data-label">Фактическое тело ответа</p><pre>{
+  &quot;id&quot;: 101,
+  &quot;status&quot;: &quot;draft&quot;,
+  &quot;title&quot;: &quot;Office paper&quot;
+}</pre></details><details class="case" data-result="match"><summary><code>author</code> · <code>createRequest</code> · <code class="route">POST /requests</code></summary><dl class="fields"><div><dt>Роль</dt><dd><code>author</code></dd></div><div><dt>Ожидалось по матрице</dt><dd>HTTP 201</dd></div><div><dt>Получено</dt><dd>HTTP 201</dd></div><div><dt>Тело по эталону</dt><dd>Совпало</dd></div><div><dt>Состояние по эталону</dt><dd>Совпало</dd></div><div><dt>Результат</dt><dd>Совпадение <code>(match)</code></dd></div></dl><p class="data-label">Фактическое тело ответа</p><pre>{
+  &quot;id&quot;: 103,
+  &quot;status&quot;: &quot;draft&quot;,
+  &quot;title&quot;: &quot;Training course&quot;
+}</pre></details><details class="case" data-result="match"><summary><code>reviewer</code> · <code>createRequest</code> · <code class="route">POST /requests</code></summary><dl class="fields"><div><dt>Роль</dt><dd><code>reviewer</code></dd></div><div><dt>Ожидалось по матрице</dt><dd>HTTP 403</dd></div><div><dt>Получено</dt><dd>HTTP 403</dd></div><div><dt>Тело по эталону</dt><dd>Совпало</dd></div><div><dt>Состояние по эталону</dt><dd>Совпало</dd></div><div><dt>Результат</dt><dd>Совпадение <code>(match)</code></dd></div></dl><p class="data-label">Фактическое тело ответа</p><pre>{
+  &quot;error&quot;: &quot;forbidden&quot;
+}</pre></details><details class="case" data-result="match"><summary><code>observer</code> · <code>createRequest</code> · <code class="route">POST /requests</code></summary><dl class="fields"><div><dt>Роль</dt><dd><code>observer</code></dd></div><div><dt>Ожидалось по матрице</dt><dd>HTTP 403</dd></div><div><dt>Получено</dt><dd>HTTP 403</dd></div><div><dt>Тело по эталону</dt><dd>Совпало</dd></div><div><dt>Состояние по эталону</dt><dd>Совпало</dd></div><div><dt>Результат</dt><dd>Совпадение <code>(match)</code></dd></div></dl><p class="data-label">Фактическое тело ответа</p><pre>{
+  &quot;error&quot;: &quot;forbidden&quot;
+}</pre></details><details class="case" data-result="match"><summary><code>author</code> · <code>updateDraft</code> · <code class="route">PATCH /requests/101</code></summary><dl class="fields"><div><dt>Роль</dt><dd><code>author</code></dd></div><div><dt>Ожидалось по матрице</dt><dd>HTTP 200</dd></div><div><dt>Получено</dt><dd>HTTP 200</dd></div><div><dt>Тело по эталону</dt><dd>Совпало</dd></div><div><dt>Состояние по эталону</dt><dd>Совпало</dd></div><div><dt>Результат</dt><dd>Совпадение <code>(match)</code></dd></div></dl><p class="data-label">Фактическое тело ответа</p><pre>{
+  &quot;id&quot;: 101,
+  &quot;status&quot;: &quot;draft&quot;,
+  &quot;title&quot;: &quot;Printer paper&quot;
+}</pre></details><details class="case" data-result="match"><summary><code>reviewer</code> · <code>updateDraft</code> · <code class="route">PATCH /requests/101</code></summary><dl class="fields"><div><dt>Роль</dt><dd><code>reviewer</code></dd></div><div><dt>Ожидалось по матрице</dt><dd>HTTP 403</dd></div><div><dt>Получено</dt><dd>HTTP 403</dd></div><div><dt>Тело по эталону</dt><dd>Совпало</dd></div><div><dt>Состояние по эталону</dt><dd>Совпало</dd></div><div><dt>Результат</dt><dd>Совпадение <code>(match)</code></dd></div></dl><p class="data-label">Фактическое тело ответа</p><pre>{
+  &quot;error&quot;: &quot;forbidden&quot;
+}</pre></details><details class="case" data-result="match"><summary><code>observer</code> · <code>updateDraft</code> · <code class="route">PATCH /requests/101</code></summary><dl class="fields"><div><dt>Роль</dt><dd><code>observer</code></dd></div><div><dt>Ожидалось по матрице</dt><dd>HTTP 403</dd></div><div><dt>Получено</dt><dd>HTTP 403</dd></div><div><dt>Тело по эталону</dt><dd>Совпало</dd></div><div><dt>Состояние по эталону</dt><dd>Совпало</dd></div><div><dt>Результат</dt><dd>Совпадение <code>(match)</code></dd></div></dl><p class="data-label">Фактическое тело ответа</p><pre>{
+  &quot;error&quot;: &quot;forbidden&quot;
+}</pre></details><details class="case" data-result="match"><summary><code>author</code> · <code>deleteDraft</code> · <code class="route">DELETE /requests/101</code></summary><dl class="fields"><div><dt>Роль</dt><dd><code>author</code></dd></div><div><dt>Ожидалось по матрице</dt><dd>HTTP 204</dd></div><div><dt>Получено</dt><dd>HTTP 204</dd></div><div><dt>Тело по эталону</dt><dd>Совпало</dd></div><div><dt>Состояние по эталону</dt><dd>Совпало</dd></div><div><dt>Результат</dt><dd>Совпадение <code>(match)</code></dd></div></dl><p class="data-label">Фактическое тело ответа</p><pre>Пустое тело ответа</pre></details><details class="case" data-result="match"><summary><code>reviewer</code> · <code>deleteDraft</code> · <code class="route">DELETE /requests/101</code></summary><dl class="fields"><div><dt>Роль</dt><dd><code>reviewer</code></dd></div><div><dt>Ожидалось по матрице</dt><dd>HTTP 403</dd></div><div><dt>Получено</dt><dd>HTTP 403</dd></div><div><dt>Тело по эталону</dt><dd>Совпало</dd></div><div><dt>Состояние по эталону</dt><dd>Совпало</dd></div><div><dt>Результат</dt><dd>Совпадение <code>(match)</code></dd></div></dl><p class="data-label">Фактическое тело ответа</p><pre>{
+  &quot;error&quot;: &quot;forbidden&quot;
+}</pre></details><details class="case" data-result="match"><summary><code>observer</code> · <code>deleteDraft</code> · <code class="route">DELETE /requests/101</code></summary><dl class="fields"><div><dt>Роль</dt><dd><code>observer</code></dd></div><div><dt>Ожидалось по матрице</dt><dd>HTTP 403</dd></div><div><dt>Получено</dt><dd>HTTP 403</dd></div><div><dt>Тело по эталону</dt><dd>Совпало</dd></div><div><dt>Состояние по эталону</dt><dd>Совпало</dd></div><div><dt>Результат</dt><dd>Совпадение <code>(match)</code></dd></div></dl><p class="data-label">Фактическое тело ответа</p><pre>{
+  &quot;error&quot;: &quot;forbidden&quot;
+}</pre></details><details class="case" data-result="match"><summary><code>author</code> · <code>submitRequest</code> · <code class="route">POST /requests/101/submit</code></summary><dl class="fields"><div><dt>Роль</dt><dd><code>author</code></dd></div><div><dt>Ожидалось по матрице</dt><dd>HTTP 200</dd></div><div><dt>Получено</dt><dd>HTTP 200</dd></div><div><dt>Тело по эталону</dt><dd>Совпало</dd></div><div><dt>Состояние по эталону</dt><dd>Совпало</dd></div><div><dt>Результат</dt><dd>Совпадение <code>(match)</code></dd></div></dl><p class="data-label">Фактическое тело ответа</p><pre>{
+  &quot;id&quot;: 101,
+  &quot;status&quot;: &quot;submitted&quot;,
+  &quot;title&quot;: &quot;Office paper&quot;
+}</pre></details><details class="case" data-result="match"><summary><code>reviewer</code> · <code>submitRequest</code> · <code class="route">POST /requests/101/submit</code></summary><dl class="fields"><div><dt>Роль</dt><dd><code>reviewer</code></dd></div><div><dt>Ожидалось по матрице</dt><dd>HTTP 403</dd></div><div><dt>Получено</dt><dd>HTTP 403</dd></div><div><dt>Тело по эталону</dt><dd>Совпало</dd></div><div><dt>Состояние по эталону</dt><dd>Совпало</dd></div><div><dt>Результат</dt><dd>Совпадение <code>(match)</code></dd></div></dl><p class="data-label">Фактическое тело ответа</p><pre>{
+  &quot;error&quot;: &quot;forbidden&quot;
+}</pre></details><details class="case" data-result="match"><summary><code>observer</code> · <code>submitRequest</code> · <code class="route">POST /requests/101/submit</code></summary><dl class="fields"><div><dt>Роль</dt><dd><code>observer</code></dd></div><div><dt>Ожидалось по матрице</dt><dd>HTTP 403</dd></div><div><dt>Получено</dt><dd>HTTP 403</dd></div><div><dt>Тело по эталону</dt><dd>Совпало</dd></div><div><dt>Состояние по эталону</dt><dd>Совпало</dd></div><div><dt>Результат</dt><dd>Совпадение <code>(match)</code></dd></div></dl><p class="data-label">Фактическое тело ответа</p><pre>{
+  &quot;error&quot;: &quot;forbidden&quot;
+}</pre></details><details class="case" data-result="match"><summary><code>author</code> · <code>approveRequest</code> · <code class="route">POST /requests/102/approve</code></summary><dl class="fields"><div><dt>Роль</dt><dd><code>author</code></dd></div><div><dt>Ожидалось по матрице</dt><dd>HTTP 403</dd></div><div><dt>Получено</dt><dd>HTTP 403</dd></div><div><dt>Тело по эталону</dt><dd>Совпало</dd></div><div><dt>Состояние по эталону</dt><dd>Совпало</dd></div><div><dt>Результат</dt><dd>Совпадение <code>(match)</code></dd></div></dl><p class="data-label">Фактическое тело ответа</p><pre>{
+  &quot;error&quot;: &quot;forbidden&quot;
+}</pre></details><details class="case" data-result="match"><summary><code>reviewer</code> · <code>approveRequest</code> · <code class="route">POST /requests/102/approve</code></summary><dl class="fields"><div><dt>Роль</dt><dd><code>reviewer</code></dd></div><div><dt>Ожидалось по матрице</dt><dd>HTTP 200</dd></div><div><dt>Получено</dt><dd>HTTP 200</dd></div><div><dt>Тело по эталону</dt><dd>Совпало</dd></div><div><dt>Состояние по эталону</dt><dd>Совпало</dd></div><div><dt>Результат</dt><dd>Совпадение <code>(match)</code></dd></div></dl><p class="data-label">Фактическое тело ответа</p><pre>{
+  &quot;id&quot;: 102,
+  &quot;status&quot;: &quot;approved&quot;,
+  &quot;title&quot;: &quot;Archive access&quot;
+}</pre></details><details class="case" data-result="match"><summary><code>observer</code> · <code>approveRequest</code> · <code class="route">POST /requests/102/approve</code></summary><dl class="fields"><div><dt>Роль</dt><dd><code>observer</code></dd></div><div><dt>Ожидалось по матрице</dt><dd>HTTP 403</dd></div><div><dt>Получено</dt><dd>HTTP 403</dd></div><div><dt>Тело по эталону</dt><dd>Совпало</dd></div><div><dt>Состояние по эталону</dt><dd>Совпало</dd></div><div><dt>Результат</dt><dd>Совпадение <code>(match)</code></dd></div></dl><p class="data-label">Фактическое тело ответа</p><pre>{
+  &quot;error&quot;: &quot;forbidden&quot;
+}</pre></details></details></section><section class="run" id="run-2"><h2>Ограничение в приложении</h2><p class="intro">Согласование заявки приостановлено в приложении. Матрица сохранена в исходном виде.</p><article class="case attention" data-result="access_difference"><div class="case-head"><h3><code>reviewer</code> · <code>approveRequest</code></h3><code class="route">POST /requests/102/approve</code><span class="status">Расхождение в решении о доступе</span></div><dl class="fields"><div><dt>Роль</dt><dd><code>reviewer</code></dd></div><div><dt>Ожидалось по матрице</dt><dd>HTTP 200</dd></div><div><dt>Получено</dt><dd>HTTP 403</dd></div><div><dt>Тело по эталону</dt><dd>Расхождение</dd></div><div><dt>Состояние по эталону</dt><dd>Расхождение</dd></div><div><dt>Результат</dt><dd>Расхождение в решении о доступе <code>(access_difference)</code></dd></div></dl><ul class="detail"><li>Ожидался HTTP 200, получен 403</li><li>Тело ответа отличается от эталона</li><li>Состояние заявок отличается от ожидаемого</li></ul><p class="data-label">Фактическое тело ответа</p><pre>{
+  &quot;error&quot;: &quot;forbidden&quot;
+}</pre></article><details class="matches"><summary>Совпавшие проверки (20)</summary><details class="case" data-result="match"><summary><code>author</code> · <code>listRequests</code> · <code class="route">GET /requests</code></summary><dl class="fields"><div><dt>Роль</dt><dd><code>author</code></dd></div><div><dt>Ожидалось по матрице</dt><dd>HTTP 200</dd></div><div><dt>Получено</dt><dd>HTTP 200</dd></div><div><dt>Тело по эталону</dt><dd>Совпало</dd></div><div><dt>Состояние по эталону</dt><dd>Совпало</dd></div><div><dt>Результат</dt><dd>Совпадение <code>(match)</code></dd></div></dl><p class="data-label">Фактическое тело ответа</p><pre>{
+  &quot;items&quot;: [
+    {
+      &quot;id&quot;: 101,
+      &quot;status&quot;: &quot;draft&quot;,
+      &quot;title&quot;: &quot;Office paper&quot;
+    },
+    {
+      &quot;id&quot;: 102,
+      &quot;status&quot;: &quot;submitted&quot;,
+      &quot;title&quot;: &quot;Archive access&quot;
+    }
+  ]
+}</pre></details><details class="case" data-result="match"><summary><code>reviewer</code> · <code>listRequests</code> · <code class="route">GET /requests</code></summary><dl class="fields"><div><dt>Роль</dt><dd><code>reviewer</code></dd></div><div><dt>Ожидалось по матрице</dt><dd>HTTP 200</dd></div><div><dt>Получено</dt><dd>HTTP 200</dd></div><div><dt>Тело по эталону</dt><dd>Совпало</dd></div><div><dt>Состояние по эталону</dt><dd>Совпало</dd></div><div><dt>Результат</dt><dd>Совпадение <code>(match)</code></dd></div></dl><p class="data-label">Фактическое тело ответа</p><pre>{
+  &quot;items&quot;: [
+    {
+      &quot;id&quot;: 101,
+      &quot;status&quot;: &quot;draft&quot;,
+      &quot;title&quot;: &quot;Office paper&quot;
+    },
+    {
+      &quot;id&quot;: 102,
+      &quot;status&quot;: &quot;submitted&quot;,
+      &quot;title&quot;: &quot;Archive access&quot;
+    }
+  ]
+}</pre></details><details class="case" data-result="match"><summary><code>observer</code> · <code>listRequests</code> · <code class="route">GET /requests</code></summary><dl class="fields"><div><dt>Роль</dt><dd><code>observer</code></dd></div><div><dt>Ожидалось по матрице</dt><dd>HTTP 200</dd></div><div><dt>Получено</dt><dd>HTTP 200</dd></div><div><dt>Тело по эталону</dt><dd>Совпало</dd></div><div><dt>Состояние по эталону</dt><dd>Совпало</dd></div><div><dt>Результат</dt><dd>Совпадение <code>(match)</code></dd></div></dl><p class="data-label">Фактическое тело ответа</p><pre>{
+  &quot;items&quot;: [
+    {
+      &quot;id&quot;: 101,
+      &quot;status&quot;: &quot;draft&quot;,
+      &quot;title&quot;: &quot;Office paper&quot;
+    },
+    {
+      &quot;id&quot;: 102,
+      &quot;status&quot;: &quot;submitted&quot;,
+      &quot;title&quot;: &quot;Archive access&quot;
+    }
+  ]
+}</pre></details><details class="case" data-result="match"><summary><code>author</code> · <code>getRequest</code> · <code class="route">GET /requests/101</code></summary><dl class="fields"><div><dt>Роль</dt><dd><code>author</code></dd></div><div><dt>Ожидалось по матрице</dt><dd>HTTP 200</dd></div><div><dt>Получено</dt><dd>HTTP 200</dd></div><div><dt>Тело по эталону</dt><dd>Совпало</dd></div><div><dt>Состояние по эталону</dt><dd>Совпало</dd></div><div><dt>Результат</dt><dd>Совпадение <code>(match)</code></dd></div></dl><p class="data-label">Фактическое тело ответа</p><pre>{
+  &quot;id&quot;: 101,
+  &quot;status&quot;: &quot;draft&quot;,
+  &quot;title&quot;: &quot;Office paper&quot;
+}</pre></details><details class="case" data-result="match"><summary><code>reviewer</code> · <code>getRequest</code> · <code class="route">GET /requests/101</code></summary><dl class="fields"><div><dt>Роль</dt><dd><code>reviewer</code></dd></div><div><dt>Ожидалось по матрице</dt><dd>HTTP 200</dd></div><div><dt>Получено</dt><dd>HTTP 200</dd></div><div><dt>Тело по эталону</dt><dd>Совпало</dd></div><div><dt>Состояние по эталону</dt><dd>Совпало</dd></div><div><dt>Результат</dt><dd>Совпадение <code>(match)</code></dd></div></dl><p class="data-label">Фактическое тело ответа</p><pre>{
+  &quot;id&quot;: 101,
+  &quot;status&quot;: &quot;draft&quot;,
+  &quot;title&quot;: &quot;Office paper&quot;
+}</pre></details><details class="case" data-result="match"><summary><code>observer</code> · <code>getRequest</code> · <code class="route">GET /requests/101</code></summary><dl class="fields"><div><dt>Роль</dt><dd><code>observer</code></dd></div><div><dt>Ожидалось по матрице</dt><dd>HTTP 200</dd></div><div><dt>Получено</dt><dd>HTTP 200</dd></div><div><dt>Тело по эталону</dt><dd>Совпало</dd></div><div><dt>Состояние по эталону</dt><dd>Совпало</dd></div><div><dt>Результат</dt><dd>Совпадение <code>(match)</code></dd></div></dl><p class="data-label">Фактическое тело ответа</p><pre>{
+  &quot;id&quot;: 101,
+  &quot;status&quot;: &quot;draft&quot;,
+  &quot;title&quot;: &quot;Office paper&quot;
+}</pre></details><details class="case" data-result="match"><summary><code>author</code> · <code>createRequest</code> · <code class="route">POST /requests</code></summary><dl class="fields"><div><dt>Роль</dt><dd><code>author</code></dd></div><div><dt>Ожидалось по матрице</dt><dd>HTTP 201</dd></div><div><dt>Получено</dt><dd>HTTP 201</dd></div><div><dt>Тело по эталону</dt><dd>Совпало</dd></div><div><dt>Состояние по эталону</dt><dd>Совпало</dd></div><div><dt>Результат</dt><dd>Совпадение <code>(match)</code></dd></div></dl><p class="data-label">Фактическое тело ответа</p><pre>{
+  &quot;id&quot;: 103,
+  &quot;status&quot;: &quot;draft&quot;,
+  &quot;title&quot;: &quot;Training course&quot;
+}</pre></details><details class="case" data-result="match"><summary><code>reviewer</code> · <code>createRequest</code> · <code class="route">POST /requests</code></summary><dl class="fields"><div><dt>Роль</dt><dd><code>reviewer</code></dd></div><div><dt>Ожидалось по матрице</dt><dd>HTTP 403</dd></div><div><dt>Получено</dt><dd>HTTP 403</dd></div><div><dt>Тело по эталону</dt><dd>Совпало</dd></div><div><dt>Состояние по эталону</dt><dd>Совпало</dd></div><div><dt>Результат</dt><dd>Совпадение <code>(match)</code></dd></div></dl><p class="data-label">Фактическое тело ответа</p><pre>{
+  &quot;error&quot;: &quot;forbidden&quot;
+}</pre></details><details class="case" data-result="match"><summary><code>observer</code> · <code>createRequest</code> · <code class="route">POST /requests</code></summary><dl class="fields"><div><dt>Роль</dt><dd><code>observer</code></dd></div><div><dt>Ожидалось по матрице</dt><dd>HTTP 403</dd></div><div><dt>Получено</dt><dd>HTTP 403</dd></div><div><dt>Тело по эталону</dt><dd>Совпало</dd></div><div><dt>Состояние по эталону</dt><dd>Совпало</dd></div><div><dt>Результат</dt><dd>Совпадение <code>(match)</code></dd></div></dl><p class="data-label">Фактическое тело ответа</p><pre>{
+  &quot;error&quot;: &quot;forbidden&quot;
+}</pre></details><details class="case" data-result="match"><summary><code>author</code> · <code>updateDraft</code> · <code class="route">PATCH /requests/101</code></summary><dl class="fields"><div><dt>Роль</dt><dd><code>author</code></dd></div><div><dt>Ожидалось по матрице</dt><dd>HTTP 200</dd></div><div><dt>Получено</dt><dd>HTTP 200</dd></div><div><dt>Тело по эталону</dt><dd>Совпало</dd></div><div><dt>Состояние по эталону</dt><dd>Совпало</dd></div><div><dt>Результат</dt><dd>Совпадение <code>(match)</code></dd></div></dl><p class="data-label">Фактическое тело ответа</p><pre>{
+  &quot;id&quot;: 101,
+  &quot;status&quot;: &quot;draft&quot;,
+  &quot;title&quot;: &quot;Printer paper&quot;
+}</pre></details><details class="case" data-result="match"><summary><code>reviewer</code> · <code>updateDraft</code> · <code class="route">PATCH /requests/101</code></summary><dl class="fields"><div><dt>Роль</dt><dd><code>reviewer</code></dd></div><div><dt>Ожидалось по матрице</dt><dd>HTTP 403</dd></div><div><dt>Получено</dt><dd>HTTP 403</dd></div><div><dt>Тело по эталону</dt><dd>Совпало</dd></div><div><dt>Состояние по эталону</dt><dd>Совпало</dd></div><div><dt>Результат</dt><dd>Совпадение <code>(match)</code></dd></div></dl><p class="data-label">Фактическое тело ответа</p><pre>{
+  &quot;error&quot;: &quot;forbidden&quot;
+}</pre></details><details class="case" data-result="match"><summary><code>observer</code> · <code>updateDraft</code> · <code class="route">PATCH /requests/101</code></summary><dl class="fields"><div><dt>Роль</dt><dd><code>observer</code></dd></div><div><dt>Ожидалось по матрице</dt><dd>HTTP 403</dd></div><div><dt>Получено</dt><dd>HTTP 403</dd></div><div><dt>Тело по эталону</dt><dd>Совпало</dd></div><div><dt>Состояние по эталону</dt><dd>Совпало</dd></div><div><dt>Результат</dt><dd>Совпадение <code>(match)</code></dd></div></dl><p class="data-label">Фактическое тело ответа</p><pre>{
+  &quot;error&quot;: &quot;forbidden&quot;
+}</pre></details><details class="case" data-result="match"><summary><code>author</code> · <code>deleteDraft</code> · <code class="route">DELETE /requests/101</code></summary><dl class="fields"><div><dt>Роль</dt><dd><code>author</code></dd></div><div><dt>Ожидалось по матрице</dt><dd>HTTP 204</dd></div><div><dt>Получено</dt><dd>HTTP 204</dd></div><div><dt>Тело по эталону</dt><dd>Совпало</dd></div><div><dt>Состояние по эталону</dt><dd>Совпало</dd></div><div><dt>Результат</dt><dd>Совпадение <code>(match)</code></dd></div></dl><p class="data-label">Фактическое тело ответа</p><pre>Пустое тело ответа</pre></details><details class="case" data-result="match"><summary><code>reviewer</code> · <code>deleteDraft</code> · <code class="route">DELETE /requests/101</code></summary><dl class="fields"><div><dt>Роль</dt><dd><code>reviewer</code></dd></div><div><dt>Ожидалось по матрице</dt><dd>HTTP 403</dd></div><div><dt>Получено</dt><dd>HTTP 403</dd></div><div><dt>Тело по эталону</dt><dd>Совпало</dd></div><div><dt>Состояние по эталону</dt><dd>Совпало</dd></div><div><dt>Результат</dt><dd>Совпадение <code>(match)</code></dd></div></dl><p class="data-label">Фактическое тело ответа</p><pre>{
+  &quot;error&quot;: &quot;forbidden&quot;
+}</pre></details><details class="case" data-result="match"><summary><code>observer</code> · <code>deleteDraft</code> · <code class="route">DELETE /requests/101</code></summary><dl class="fields"><div><dt>Роль</dt><dd><code>observer</code></dd></div><div><dt>Ожидалось по матрице</dt><dd>HTTP 403</dd></div><div><dt>Получено</dt><dd>HTTP 403</dd></div><div><dt>Тело по эталону</dt><dd>Совпало</dd></div><div><dt>Состояние по эталону</dt><dd>Совпало</dd></div><div><dt>Результат</dt><dd>Совпадение <code>(match)</code></dd></div></dl><p class="data-label">Фактическое тело ответа</p><pre>{
+  &quot;error&quot;: &quot;forbidden&quot;
+}</pre></details><details class="case" data-result="match"><summary><code>author</code> · <code>submitRequest</code> · <code class="route">POST /requests/101/submit</code></summary><dl class="fields"><div><dt>Роль</dt><dd><code>author</code></dd></div><div><dt>Ожидалось по матрице</dt><dd>HTTP 200</dd></div><div><dt>Получено</dt><dd>HTTP 200</dd></div><div><dt>Тело по эталону</dt><dd>Совпало</dd></div><div><dt>Состояние по эталону</dt><dd>Совпало</dd></div><div><dt>Результат</dt><dd>Совпадение <code>(match)</code></dd></div></dl><p class="data-label">Фактическое тело ответа</p><pre>{
+  &quot;id&quot;: 101,
+  &quot;status&quot;: &quot;submitted&quot;,
+  &quot;title&quot;: &quot;Office paper&quot;
+}</pre></details><details class="case" data-result="match"><summary><code>reviewer</code> · <code>submitRequest</code> · <code class="route">POST /requests/101/submit</code></summary><dl class="fields"><div><dt>Роль</dt><dd><code>reviewer</code></dd></div><div><dt>Ожидалось по матрице</dt><dd>HTTP 403</dd></div><div><dt>Получено</dt><dd>HTTP 403</dd></div><div><dt>Тело по эталону</dt><dd>Совпало</dd></div><div><dt>Состояние по эталону</dt><dd>Совпало</dd></div><div><dt>Результат</dt><dd>Совпадение <code>(match)</code></dd></div></dl><p class="data-label">Фактическое тело ответа</p><pre>{
+  &quot;error&quot;: &quot;forbidden&quot;
+}</pre></details><details class="case" data-result="match"><summary><code>observer</code> · <code>submitRequest</code> · <code class="route">POST /requests/101/submit</code></summary><dl class="fields"><div><dt>Роль</dt><dd><code>observer</code></dd></div><div><dt>Ожидалось по матрице</dt><dd>HTTP 403</dd></div><div><dt>Получено</dt><dd>HTTP 403</dd></div><div><dt>Тело по эталону</dt><dd>Совпало</dd></div><div><dt>Состояние по эталону</dt><dd>Совпало</dd></div><div><dt>Результат</dt><dd>Совпадение <code>(match)</code></dd></div></dl><p class="data-label">Фактическое тело ответа</p><pre>{
+  &quot;error&quot;: &quot;forbidden&quot;
+}</pre></details><details class="case" data-result="match"><summary><code>author</code> · <code>approveRequest</code> · <code class="route">POST /requests/102/approve</code></summary><dl class="fields"><div><dt>Роль</dt><dd><code>author</code></dd></div><div><dt>Ожидалось по матрице</dt><dd>HTTP 403</dd></div><div><dt>Получено</dt><dd>HTTP 403</dd></div><div><dt>Тело по эталону</dt><dd>Совпало</dd></div><div><dt>Состояние по эталону</dt><dd>Совпало</dd></div><div><dt>Результат</dt><dd>Совпадение <code>(match)</code></dd></div></dl><p class="data-label">Фактическое тело ответа</p><pre>{
+  &quot;error&quot;: &quot;forbidden&quot;
+}</pre></details><details class="case" data-result="match"><summary><code>observer</code> · <code>approveRequest</code> · <code class="route">POST /requests/102/approve</code></summary><dl class="fields"><div><dt>Роль</dt><dd><code>observer</code></dd></div><div><dt>Ожидалось по матрице</dt><dd>HTTP 403</dd></div><div><dt>Получено</dt><dd>HTTP 403</dd></div><div><dt>Тело по эталону</dt><dd>Совпало</dd></div><div><dt>Состояние по эталону</dt><dd>Совпало</dd></div><div><dt>Результат</dt><dd>Совпадение <code>(match)</code></dd></div></dl><p class="data-label">Фактическое тело ответа</p><pre>{
+  &quot;error&quot;: &quot;forbidden&quot;
+}</pre></details></details></section><section class="run" id="run-3"><h2>Изменение матрицы</h2><p class="intro">Из контрольной матрицы исключено право наблюдателя получать список заявок. Приложение работает с исходными правилами.</p><article class="case attention" data-result="access_difference"><div class="case-head"><h3><code>observer</code> · <code>listRequests</code></h3><code class="route">GET /requests</code><span class="status">Расхождение в решении о доступе</span></div><dl class="fields"><div><dt>Роль</dt><dd><code>observer</code></dd></div><div><dt>Ожидалось по матрице</dt><dd>HTTP 403</dd></div><div><dt>Получено</dt><dd>HTTP 200</dd></div><div><dt>Тело по эталону</dt><dd>Расхождение</dd></div><div><dt>Состояние по эталону</dt><dd>Совпало</dd></div><div><dt>Результат</dt><dd>Расхождение в решении о доступе <code>(access_difference)</code></dd></div></dl><ul class="detail"><li>Ожидался HTTP 403, получен 200</li><li>Тело ответа отличается от эталона</li></ul><p class="data-label">Фактическое тело ответа</p><pre>{
+  &quot;items&quot;: [
+    {
+      &quot;id&quot;: 101,
+      &quot;status&quot;: &quot;draft&quot;,
+      &quot;title&quot;: &quot;Office paper&quot;
+    },
+    {
+      &quot;id&quot;: 102,
+      &quot;status&quot;: &quot;submitted&quot;,
+      &quot;title&quot;: &quot;Archive access&quot;
+    }
+  ]
+}</pre></article><details class="matches"><summary>Совпавшие проверки (20)</summary><details class="case" data-result="match"><summary><code>author</code> · <code>listRequests</code> · <code class="route">GET /requests</code></summary><dl class="fields"><div><dt>Роль</dt><dd><code>author</code></dd></div><div><dt>Ожидалось по матрице</dt><dd>HTTP 200</dd></div><div><dt>Получено</dt><dd>HTTP 200</dd></div><div><dt>Тело по эталону</dt><dd>Совпало</dd></div><div><dt>Состояние по эталону</dt><dd>Совпало</dd></div><div><dt>Результат</dt><dd>Совпадение <code>(match)</code></dd></div></dl><p class="data-label">Фактическое тело ответа</p><pre>{
+  &quot;items&quot;: [
+    {
+      &quot;id&quot;: 101,
+      &quot;status&quot;: &quot;draft&quot;,
+      &quot;title&quot;: &quot;Office paper&quot;
+    },
+    {
+      &quot;id&quot;: 102,
+      &quot;status&quot;: &quot;submitted&quot;,
+      &quot;title&quot;: &quot;Archive access&quot;
+    }
+  ]
+}</pre></details><details class="case" data-result="match"><summary><code>reviewer</code> · <code>listRequests</code> · <code class="route">GET /requests</code></summary><dl class="fields"><div><dt>Роль</dt><dd><code>reviewer</code></dd></div><div><dt>Ожидалось по матрице</dt><dd>HTTP 200</dd></div><div><dt>Получено</dt><dd>HTTP 200</dd></div><div><dt>Тело по эталону</dt><dd>Совпало</dd></div><div><dt>Состояние по эталону</dt><dd>Совпало</dd></div><div><dt>Результат</dt><dd>Совпадение <code>(match)</code></dd></div></dl><p class="data-label">Фактическое тело ответа</p><pre>{
+  &quot;items&quot;: [
+    {
+      &quot;id&quot;: 101,
+      &quot;status&quot;: &quot;draft&quot;,
+      &quot;title&quot;: &quot;Office paper&quot;
+    },
+    {
+      &quot;id&quot;: 102,
+      &quot;status&quot;: &quot;submitted&quot;,
+      &quot;title&quot;: &quot;Archive access&quot;
+    }
+  ]
+}</pre></details><details class="case" data-result="match"><summary><code>author</code> · <code>getRequest</code> · <code class="route">GET /requests/101</code></summary><dl class="fields"><div><dt>Роль</dt><dd><code>author</code></dd></div><div><dt>Ожидалось по матрице</dt><dd>HTTP 200</dd></div><div><dt>Получено</dt><dd>HTTP 200</dd></div><div><dt>Тело по эталону</dt><dd>Совпало</dd></div><div><dt>Состояние по эталону</dt><dd>Совпало</dd></div><div><dt>Результат</dt><dd>Совпадение <code>(match)</code></dd></div></dl><p class="data-label">Фактическое тело ответа</p><pre>{
+  &quot;id&quot;: 101,
+  &quot;status&quot;: &quot;draft&quot;,
+  &quot;title&quot;: &quot;Office paper&quot;
+}</pre></details><details class="case" data-result="match"><summary><code>reviewer</code> · <code>getRequest</code> · <code class="route">GET /requests/101</code></summary><dl class="fields"><div><dt>Роль</dt><dd><code>reviewer</code></dd></div><div><dt>Ожидалось по матрице</dt><dd>HTTP 200</dd></div><div><dt>Получено</dt><dd>HTTP 200</dd></div><div><dt>Тело по эталону</dt><dd>Совпало</dd></div><div><dt>Состояние по эталону</dt><dd>Совпало</dd></div><div><dt>Результат</dt><dd>Совпадение <code>(match)</code></dd></div></dl><p class="data-label">Фактическое тело ответа</p><pre>{
+  &quot;id&quot;: 101,
+  &quot;status&quot;: &quot;draft&quot;,
+  &quot;title&quot;: &quot;Office paper&quot;
+}</pre></details><details class="case" data-result="match"><summary><code>observer</code> · <code>getRequest</code> · <code class="route">GET /requests/101</code></summary><dl class="fields"><div><dt>Роль</dt><dd><code>observer</code></dd></div><div><dt>Ожидалось по матрице</dt><dd>HTTP 200</dd></div><div><dt>Получено</dt><dd>HTTP 200</dd></div><div><dt>Тело по эталону</dt><dd>Совпало</dd></div><div><dt>Состояние по эталону</dt><dd>Совпало</dd></div><div><dt>Результат</dt><dd>Совпадение <code>(match)</code></dd></div></dl><p class="data-label">Фактическое тело ответа</p><pre>{
+  &quot;id&quot;: 101,
+  &quot;status&quot;: &quot;draft&quot;,
+  &quot;title&quot;: &quot;Office paper&quot;
+}</pre></details><details class="case" data-result="match"><summary><code>author</code> · <code>createRequest</code> · <code class="route">POST /requests</code></summary><dl class="fields"><div><dt>Роль</dt><dd><code>author</code></dd></div><div><dt>Ожидалось по матрице</dt><dd>HTTP 201</dd></div><div><dt>Получено</dt><dd>HTTP 201</dd></div><div><dt>Тело по эталону</dt><dd>Совпало</dd></div><div><dt>Состояние по эталону</dt><dd>Совпало</dd></div><div><dt>Результат</dt><dd>Совпадение <code>(match)</code></dd></div></dl><p class="data-label">Фактическое тело ответа</p><pre>{
+  &quot;id&quot;: 103,
+  &quot;status&quot;: &quot;draft&quot;,
+  &quot;title&quot;: &quot;Training course&quot;
+}</pre></details><details class="case" data-result="match"><summary><code>reviewer</code> · <code>createRequest</code> · <code class="route">POST /requests</code></summary><dl class="fields"><div><dt>Роль</dt><dd><code>reviewer</code></dd></div><div><dt>Ожидалось по матрице</dt><dd>HTTP 403</dd></div><div><dt>Получено</dt><dd>HTTP 403</dd></div><div><dt>Тело по эталону</dt><dd>Совпало</dd></div><div><dt>Состояние по эталону</dt><dd>Совпало</dd></div><div><dt>Результат</dt><dd>Совпадение <code>(match)</code></dd></div></dl><p class="data-label">Фактическое тело ответа</p><pre>{
+  &quot;error&quot;: &quot;forbidden&quot;
+}</pre></details><details class="case" data-result="match"><summary><code>observer</code> · <code>createRequest</code> · <code class="route">POST /requests</code></summary><dl class="fields"><div><dt>Роль</dt><dd><code>observer</code></dd></div><div><dt>Ожидалось по матрице</dt><dd>HTTP 403</dd></div><div><dt>Получено</dt><dd>HTTP 403</dd></div><div><dt>Тело по эталону</dt><dd>Совпало</dd></div><div><dt>Состояние по эталону</dt><dd>Совпало</dd></div><div><dt>Результат</dt><dd>Совпадение <code>(match)</code></dd></div></dl><p class="data-label">Фактическое тело ответа</p><pre>{
+  &quot;error&quot;: &quot;forbidden&quot;
+}</pre></details><details class="case" data-result="match"><summary><code>author</code> · <code>updateDraft</code> · <code class="route">PATCH /requests/101</code></summary><dl class="fields"><div><dt>Роль</dt><dd><code>author</code></dd></div><div><dt>Ожидалось по матрице</dt><dd>HTTP 200</dd></div><div><dt>Получено</dt><dd>HTTP 200</dd></div><div><dt>Тело по эталону</dt><dd>Совпало</dd></div><div><dt>Состояние по эталону</dt><dd>Совпало</dd></div><div><dt>Результат</dt><dd>Совпадение <code>(match)</code></dd></div></dl><p class="data-label">Фактическое тело ответа</p><pre>{
+  &quot;id&quot;: 101,
+  &quot;status&quot;: &quot;draft&quot;,
+  &quot;title&quot;: &quot;Printer paper&quot;
+}</pre></details><details class="case" data-result="match"><summary><code>reviewer</code> · <code>updateDraft</code> · <code class="route">PATCH /requests/101</code></summary><dl class="fields"><div><dt>Роль</dt><dd><code>reviewer</code></dd></div><div><dt>Ожидалось по матрице</dt><dd>HTTP 403</dd></div><div><dt>Получено</dt><dd>HTTP 403</dd></div><div><dt>Тело по эталону</dt><dd>Совпало</dd></div><div><dt>Состояние по эталону</dt><dd>Совпало</dd></div><div><dt>Результат</dt><dd>Совпадение <code>(match)</code></dd></div></dl><p class="data-label">Фактическое тело ответа</p><pre>{
+  &quot;error&quot;: &quot;forbidden&quot;
+}</pre></details><details class="case" data-result="match"><summary><code>observer</code> · <code>updateDraft</code> · <code class="route">PATCH /requests/101</code></summary><dl class="fields"><div><dt>Роль</dt><dd><code>observer</code></dd></div><div><dt>Ожидалось по матрице</dt><dd>HTTP 403</dd></div><div><dt>Получено</dt><dd>HTTP 403</dd></div><div><dt>Тело по эталону</dt><dd>Совпало</dd></div><div><dt>Состояние по эталону</dt><dd>Совпало</dd></div><div><dt>Результат</dt><dd>Совпадение <code>(match)</code></dd></div></dl><p class="data-label">Фактическое тело ответа</p><pre>{
+  &quot;error&quot;: &quot;forbidden&quot;
+}</pre></details><details class="case" data-result="match"><summary><code>author</code> · <code>deleteDraft</code> · <code class="route">DELETE /requests/101</code></summary><dl class="fields"><div><dt>Роль</dt><dd><code>author</code></dd></div><div><dt>Ожидалось по матрице</dt><dd>HTTP 204</dd></div><div><dt>Получено</dt><dd>HTTP 204</dd></div><div><dt>Тело по эталону</dt><dd>Совпало</dd></div><div><dt>Состояние по эталону</dt><dd>Совпало</dd></div><div><dt>Результат</dt><dd>Совпадение <code>(match)</code></dd></div></dl><p class="data-label">Фактическое тело ответа</p><pre>Пустое тело ответа</pre></details><details class="case" data-result="match"><summary><code>reviewer</code> · <code>deleteDraft</code> · <code class="route">DELETE /requests/101</code></summary><dl class="fields"><div><dt>Роль</dt><dd><code>reviewer</code></dd></div><div><dt>Ожидалось по матрице</dt><dd>HTTP 403</dd></div><div><dt>Получено</dt><dd>HTTP 403</dd></div><div><dt>Тело по эталону</dt><dd>Совпало</dd></div><div><dt>Состояние по эталону</dt><dd>Совпало</dd></div><div><dt>Результат</dt><dd>Совпадение <code>(match)</code></dd></div></dl><p class="data-label">Фактическое тело ответа</p><pre>{
+  &quot;error&quot;: &quot;forbidden&quot;
+}</pre></details><details class="case" data-result="match"><summary><code>observer</code> · <code>deleteDraft</code> · <code class="route">DELETE /requests/101</code></summary><dl class="fields"><div><dt>Роль</dt><dd><code>observer</code></dd></div><div><dt>Ожидалось по матрице</dt><dd>HTTP 403</dd></div><div><dt>Получено</dt><dd>HTTP 403</dd></div><div><dt>Тело по эталону</dt><dd>Совпало</dd></div><div><dt>Состояние по эталону</dt><dd>Совпало</dd></div><div><dt>Результат</dt><dd>Совпадение <code>(match)</code></dd></div></dl><p class="data-label">Фактическое тело ответа</p><pre>{
+  &quot;error&quot;: &quot;forbidden&quot;
+}</pre></details><details class="case" data-result="match"><summary><code>author</code> · <code>submitRequest</code> · <code class="route">POST /requests/101/submit</code></summary><dl class="fields"><div><dt>Роль</dt><dd><code>author</code></dd></div><div><dt>Ожидалось по матрице</dt><dd>HTTP 200</dd></div><div><dt>Получено</dt><dd>HTTP 200</dd></div><div><dt>Тело по эталону</dt><dd>Совпало</dd></div><div><dt>Состояние по эталону</dt><dd>Совпало</dd></div><div><dt>Результат</dt><dd>Совпадение <code>(match)</code></dd></div></dl><p class="data-label">Фактическое тело ответа</p><pre>{
+  &quot;id&quot;: 101,
+  &quot;status&quot;: &quot;submitted&quot;,
+  &quot;title&quot;: &quot;Office paper&quot;
+}</pre></details><details class="case" data-result="match"><summary><code>reviewer</code> · <code>submitRequest</code> · <code class="route">POST /requests/101/submit</code></summary><dl class="fields"><div><dt>Роль</dt><dd><code>reviewer</code></dd></div><div><dt>Ожидалось по матрице</dt><dd>HTTP 403</dd></div><div><dt>Получено</dt><dd>HTTP 403</dd></div><div><dt>Тело по эталону</dt><dd>Совпало</dd></div><div><dt>Состояние по эталону</dt><dd>Совпало</dd></div><div><dt>Результат</dt><dd>Совпадение <code>(match)</code></dd></div></dl><p class="data-label">Фактическое тело ответа</p><pre>{
+  &quot;error&quot;: &quot;forbidden&quot;
+}</pre></details><details class="case" data-result="match"><summary><code>observer</code> · <code>submitRequest</code> · <code class="route">POST /requests/101/submit</code></summary><dl class="fields"><div><dt>Роль</dt><dd><code>observer</code></dd></div><div><dt>Ожидалось по матрице</dt><dd>HTTP 403</dd></div><div><dt>Получено</dt><dd>HTTP 403</dd></div><div><dt>Тело по эталону</dt><dd>Совпало</dd></div><div><dt>Состояние по эталону</dt><dd>Совпало</dd></div><div><dt>Результат</dt><dd>Совпадение <code>(match)</code></dd></div></dl><p class="data-label">Фактическое тело ответа</p><pre>{
+  &quot;error&quot;: &quot;forbidden&quot;
+}</pre></details><details class="case" data-result="match"><summary><code>author</code> · <code>approveRequest</code> · <code class="route">POST /requests/102/approve</code></summary><dl class="fields"><div><dt>Роль</dt><dd><code>author</code></dd></div><div><dt>Ожидалось по матрице</dt><dd>HTTP 403</dd></div><div><dt>Получено</dt><dd>HTTP 403</dd></div><div><dt>Тело по эталону</dt><dd>Совпало</dd></div><div><dt>Состояние по эталону</dt><dd>Совпало</dd></div><div><dt>Результат</dt><dd>Совпадение <code>(match)</code></dd></div></dl><p class="data-label">Фактическое тело ответа</p><pre>{
+  &quot;error&quot;: &quot;forbidden&quot;
+}</pre></details><details class="case" data-result="match"><summary><code>reviewer</code> · <code>approveRequest</code> · <code class="route">POST /requests/102/approve</code></summary><dl class="fields"><div><dt>Роль</dt><dd><code>reviewer</code></dd></div><div><dt>Ожидалось по матрице</dt><dd>HTTP 200</dd></div><div><dt>Получено</dt><dd>HTTP 200</dd></div><div><dt>Тело по эталону</dt><dd>Совпало</dd></div><div><dt>Состояние по эталону</dt><dd>Совпало</dd></div><div><dt>Результат</dt><dd>Совпадение <code>(match)</code></dd></div></dl><p class="data-label">Фактическое тело ответа</p><pre>{
+  &quot;id&quot;: 102,
+  &quot;status&quot;: &quot;approved&quot;,
+  &quot;title&quot;: &quot;Archive access&quot;
+}</pre></details><details class="case" data-result="match"><summary><code>observer</code> · <code>approveRequest</code> · <code class="route">POST /requests/102/approve</code></summary><dl class="fields"><div><dt>Роль</dt><dd><code>observer</code></dd></div><div><dt>Ожидалось по матрице</dt><dd>HTTP 403</dd></div><div><dt>Получено</dt><dd>HTTP 403</dd></div><div><dt>Тело по эталону</dt><dd>Совпало</dd></div><div><dt>Состояние по эталону</dt><dd>Совпало</dd></div><div><dt>Результат</dt><dd>Совпадение <code>(match)</code></dd></div></dl><p class="data-label">Фактическое тело ответа</p><pre>{
+  &quot;error&quot;: &quot;forbidden&quot;
+}</pre></details></details></section><section class="run" id="run-4"><h2>Ошибка подготовки данных</h2><p class="intro">Для согласования подготовлена заявка в состоянии черновика.</p><article class="case attention invalid" data-result="invalid_test_data"><div class="case-head"><h3><code>reviewer</code> · <code>approveRequest</code></h3><code class="route">POST /requests/101/approve</code><span class="status">Ошибка тестовых данных</span></div><dl class="fields"><div><dt>Роль</dt><dd><code>reviewer</code></dd></div><div><dt>Ожидалось по матрице</dt><dd>HTTP 200</dd></div><div><dt>Получено</dt><dd>HTTP 409</dd></div><div><dt>Тело по эталону</dt><dd>Совпало</dd></div><div><dt>Состояние по эталону</dt><dd>Совпало</dd></div><div><dt>Результат</dt><dd>Ошибка тестовых данных <code>(invalid_test_data)</code></dd></div></dl><ul class="detail"><li>Подготовлено состояние draft, требуется submitted</li></ul><p class="data-label">Фактическое тело ответа</p><pre>{
+  &quot;error&quot;: &quot;invalid_state&quot;
+}</pre></article><details class="matches"><summary>Совпавшие проверки (20)</summary><details class="case" data-result="match"><summary><code>author</code> · <code>listRequests</code> · <code class="route">GET /requests</code></summary><dl class="fields"><div><dt>Роль</dt><dd><code>author</code></dd></div><div><dt>Ожидалось по матрице</dt><dd>HTTP 200</dd></div><div><dt>Получено</dt><dd>HTTP 200</dd></div><div><dt>Тело по эталону</dt><dd>Совпало</dd></div><div><dt>Состояние по эталону</dt><dd>Совпало</dd></div><div><dt>Результат</dt><dd>Совпадение <code>(match)</code></dd></div></dl><p class="data-label">Фактическое тело ответа</p><pre>{
+  &quot;items&quot;: [
+    {
+      &quot;id&quot;: 101,
+      &quot;status&quot;: &quot;draft&quot;,
+      &quot;title&quot;: &quot;Office paper&quot;
+    },
+    {
+      &quot;id&quot;: 102,
+      &quot;status&quot;: &quot;submitted&quot;,
+      &quot;title&quot;: &quot;Archive access&quot;
+    }
+  ]
+}</pre></details><details class="case" data-result="match"><summary><code>reviewer</code> · <code>listRequests</code> · <code class="route">GET /requests</code></summary><dl class="fields"><div><dt>Роль</dt><dd><code>reviewer</code></dd></div><div><dt>Ожидалось по матрице</dt><dd>HTTP 200</dd></div><div><dt>Получено</dt><dd>HTTP 200</dd></div><div><dt>Тело по эталону</dt><dd>Совпало</dd></div><div><dt>Состояние по эталону</dt><dd>Совпало</dd></div><div><dt>Результат</dt><dd>Совпадение <code>(match)</code></dd></div></dl><p class="data-label">Фактическое тело ответа</p><pre>{
+  &quot;items&quot;: [
+    {
+      &quot;id&quot;: 101,
+      &quot;status&quot;: &quot;draft&quot;,
+      &quot;title&quot;: &quot;Office paper&quot;
+    },
+    {
+      &quot;id&quot;: 102,
+      &quot;status&quot;: &quot;submitted&quot;,
+      &quot;title&quot;: &quot;Archive access&quot;
+    }
+  ]
+}</pre></details><details class="case" data-result="match"><summary><code>observer</code> · <code>listRequests</code> · <code class="route">GET /requests</code></summary><dl class="fields"><div><dt>Роль</dt><dd><code>observer</code></dd></div><div><dt>Ожидалось по матрице</dt><dd>HTTP 200</dd></div><div><dt>Получено</dt><dd>HTTP 200</dd></div><div><dt>Тело по эталону</dt><dd>Совпало</dd></div><div><dt>Состояние по эталону</dt><dd>Совпало</dd></div><div><dt>Результат</dt><dd>Совпадение <code>(match)</code></dd></div></dl><p class="data-label">Фактическое тело ответа</p><pre>{
+  &quot;items&quot;: [
+    {
+      &quot;id&quot;: 101,
+      &quot;status&quot;: &quot;draft&quot;,
+      &quot;title&quot;: &quot;Office paper&quot;
+    },
+    {
+      &quot;id&quot;: 102,
+      &quot;status&quot;: &quot;submitted&quot;,
+      &quot;title&quot;: &quot;Archive access&quot;
+    }
+  ]
+}</pre></details><details class="case" data-result="match"><summary><code>author</code> · <code>getRequest</code> · <code class="route">GET /requests/101</code></summary><dl class="fields"><div><dt>Роль</dt><dd><code>author</code></dd></div><div><dt>Ожидалось по матрице</dt><dd>HTTP 200</dd></div><div><dt>Получено</dt><dd>HTTP 200</dd></div><div><dt>Тело по эталону</dt><dd>Совпало</dd></div><div><dt>Состояние по эталону</dt><dd>Совпало</dd></div><div><dt>Результат</dt><dd>Совпадение <code>(match)</code></dd></div></dl><p class="data-label">Фактическое тело ответа</p><pre>{
+  &quot;id&quot;: 101,
+  &quot;status&quot;: &quot;draft&quot;,
+  &quot;title&quot;: &quot;Office paper&quot;
+}</pre></details><details class="case" data-result="match"><summary><code>reviewer</code> · <code>getRequest</code> · <code class="route">GET /requests/101</code></summary><dl class="fields"><div><dt>Роль</dt><dd><code>reviewer</code></dd></div><div><dt>Ожидалось по матрице</dt><dd>HTTP 200</dd></div><div><dt>Получено</dt><dd>HTTP 200</dd></div><div><dt>Тело по эталону</dt><dd>Совпало</dd></div><div><dt>Состояние по эталону</dt><dd>Совпало</dd></div><div><dt>Результат</dt><dd>Совпадение <code>(match)</code></dd></div></dl><p class="data-label">Фактическое тело ответа</p><pre>{
+  &quot;id&quot;: 101,
+  &quot;status&quot;: &quot;draft&quot;,
+  &quot;title&quot;: &quot;Office paper&quot;
+}</pre></details><details class="case" data-result="match"><summary><code>observer</code> · <code>getRequest</code> · <code class="route">GET /requests/101</code></summary><dl class="fields"><div><dt>Роль</dt><dd><code>observer</code></dd></div><div><dt>Ожидалось по матрице</dt><dd>HTTP 200</dd></div><div><dt>Получено</dt><dd>HTTP 200</dd></div><div><dt>Тело по эталону</dt><dd>Совпало</dd></div><div><dt>Состояние по эталону</dt><dd>Совпало</dd></div><div><dt>Результат</dt><dd>Совпадение <code>(match)</code></dd></div></dl><p class="data-label">Фактическое тело ответа</p><pre>{
+  &quot;id&quot;: 101,
+  &quot;status&quot;: &quot;draft&quot;,
+  &quot;title&quot;: &quot;Office paper&quot;
+}</pre></details><details class="case" data-result="match"><summary><code>author</code> · <code>createRequest</code> · <code class="route">POST /requests</code></summary><dl class="fields"><div><dt>Роль</dt><dd><code>author</code></dd></div><div><dt>Ожидалось по матрице</dt><dd>HTTP 201</dd></div><div><dt>Получено</dt><dd>HTTP 201</dd></div><div><dt>Тело по эталону</dt><dd>Совпало</dd></div><div><dt>Состояние по эталону</dt><dd>Совпало</dd></div><div><dt>Результат</dt><dd>Совпадение <code>(match)</code></dd></div></dl><p class="data-label">Фактическое тело ответа</p><pre>{
+  &quot;id&quot;: 103,
+  &quot;status&quot;: &quot;draft&quot;,
+  &quot;title&quot;: &quot;Training course&quot;
+}</pre></details><details class="case" data-result="match"><summary><code>reviewer</code> · <code>createRequest</code> · <code class="route">POST /requests</code></summary><dl class="fields"><div><dt>Роль</dt><dd><code>reviewer</code></dd></div><div><dt>Ожидалось по матрице</dt><dd>HTTP 403</dd></div><div><dt>Получено</dt><dd>HTTP 403</dd></div><div><dt>Тело по эталону</dt><dd>Совпало</dd></div><div><dt>Состояние по эталону</dt><dd>Совпало</dd></div><div><dt>Результат</dt><dd>Совпадение <code>(match)</code></dd></div></dl><p class="data-label">Фактическое тело ответа</p><pre>{
+  &quot;error&quot;: &quot;forbidden&quot;
+}</pre></details><details class="case" data-result="match"><summary><code>observer</code> · <code>createRequest</code> · <code class="route">POST /requests</code></summary><dl class="fields"><div><dt>Роль</dt><dd><code>observer</code></dd></div><div><dt>Ожидалось по матрице</dt><dd>HTTP 403</dd></div><div><dt>Получено</dt><dd>HTTP 403</dd></div><div><dt>Тело по эталону</dt><dd>Совпало</dd></div><div><dt>Состояние по эталону</dt><dd>Совпало</dd></div><div><dt>Результат</dt><dd>Совпадение <code>(match)</code></dd></div></dl><p class="data-label">Фактическое тело ответа</p><pre>{
+  &quot;error&quot;: &quot;forbidden&quot;
+}</pre></details><details class="case" data-result="match"><summary><code>author</code> · <code>updateDraft</code> · <code class="route">PATCH /requests/101</code></summary><dl class="fields"><div><dt>Роль</dt><dd><code>author</code></dd></div><div><dt>Ожидалось по матрице</dt><dd>HTTP 200</dd></div><div><dt>Получено</dt><dd>HTTP 200</dd></div><div><dt>Тело по эталону</dt><dd>Совпало</dd></div><div><dt>Состояние по эталону</dt><dd>Совпало</dd></div><div><dt>Результат</dt><dd>Совпадение <code>(match)</code></dd></div></dl><p class="data-label">Фактическое тело ответа</p><pre>{
+  &quot;id&quot;: 101,
+  &quot;status&quot;: &quot;draft&quot;,
+  &quot;title&quot;: &quot;Printer paper&quot;
+}</pre></details><details class="case" data-result="match"><summary><code>reviewer</code> · <code>updateDraft</code> · <code class="route">PATCH /requests/101</code></summary><dl class="fields"><div><dt>Роль</dt><dd><code>reviewer</code></dd></div><div><dt>Ожидалось по матрице</dt><dd>HTTP 403</dd></div><div><dt>Получено</dt><dd>HTTP 403</dd></div><div><dt>Тело по эталону</dt><dd>Совпало</dd></div><div><dt>Состояние по эталону</dt><dd>Совпало</dd></div><div><dt>Результат</dt><dd>Совпадение <code>(match)</code></dd></div></dl><p class="data-label">Фактическое тело ответа</p><pre>{
+  &quot;error&quot;: &quot;forbidden&quot;
+}</pre></details><details class="case" data-result="match"><summary><code>observer</code> · <code>updateDraft</code> · <code class="route">PATCH /requests/101</code></summary><dl class="fields"><div><dt>Роль</dt><dd><code>observer</code></dd></div><div><dt>Ожидалось по матрице</dt><dd>HTTP 403</dd></div><div><dt>Получено</dt><dd>HTTP 403</dd></div><div><dt>Тело по эталону</dt><dd>Совпало</dd></div><div><dt>Состояние по эталону</dt><dd>Совпало</dd></div><div><dt>Результат</dt><dd>Совпадение <code>(match)</code></dd></div></dl><p class="data-label">Фактическое тело ответа</p><pre>{
+  &quot;error&quot;: &quot;forbidden&quot;
+}</pre></details><details class="case" data-result="match"><summary><code>author</code> · <code>deleteDraft</code> · <code class="route">DELETE /requests/101</code></summary><dl class="fields"><div><dt>Роль</dt><dd><code>author</code></dd></div><div><dt>Ожидалось по матрице</dt><dd>HTTP 204</dd></div><div><dt>Получено</dt><dd>HTTP 204</dd></div><div><dt>Тело по эталону</dt><dd>Совпало</dd></div><div><dt>Состояние по эталону</dt><dd>Совпало</dd></div><div><dt>Результат</dt><dd>Совпадение <code>(match)</code></dd></div></dl><p class="data-label">Фактическое тело ответа</p><pre>Пустое тело ответа</pre></details><details class="case" data-result="match"><summary><code>reviewer</code> · <code>deleteDraft</code> · <code class="route">DELETE /requests/101</code></summary><dl class="fields"><div><dt>Роль</dt><dd><code>reviewer</code></dd></div><div><dt>Ожидалось по матрице</dt><dd>HTTP 403</dd></div><div><dt>Получено</dt><dd>HTTP 403</dd></div><div><dt>Тело по эталону</dt><dd>Совпало</dd></div><div><dt>Состояние по эталону</dt><dd>Совпало</dd></div><div><dt>Результат</dt><dd>Совпадение <code>(match)</code></dd></div></dl><p class="data-label">Фактическое тело ответа</p><pre>{
+  &quot;error&quot;: &quot;forbidden&quot;
+}</pre></details><details class="case" data-result="match"><summary><code>observer</code> · <code>deleteDraft</code> · <code class="route">DELETE /requests/101</code></summary><dl class="fields"><div><dt>Роль</dt><dd><code>observer</code></dd></div><div><dt>Ожидалось по матрице</dt><dd>HTTP 403</dd></div><div><dt>Получено</dt><dd>HTTP 403</dd></div><div><dt>Тело по эталону</dt><dd>Совпало</dd></div><div><dt>Состояние по эталону</dt><dd>Совпало</dd></div><div><dt>Результат</dt><dd>Совпадение <code>(match)</code></dd></div></dl><p class="data-label">Фактическое тело ответа</p><pre>{
+  &quot;error&quot;: &quot;forbidden&quot;
+}</pre></details><details class="case" data-result="match"><summary><code>author</code> · <code>submitRequest</code> · <code class="route">POST /requests/101/submit</code></summary><dl class="fields"><div><dt>Роль</dt><dd><code>author</code></dd></div><div><dt>Ожидалось по матрице</dt><dd>HTTP 200</dd></div><div><dt>Получено</dt><dd>HTTP 200</dd></div><div><dt>Тело по эталону</dt><dd>Совпало</dd></div><div><dt>Состояние по эталону</dt><dd>Совпало</dd></div><div><dt>Результат</dt><dd>Совпадение <code>(match)</code></dd></div></dl><p class="data-label">Фактическое тело ответа</p><pre>{
+  &quot;id&quot;: 101,
+  &quot;status&quot;: &quot;submitted&quot;,
+  &quot;title&quot;: &quot;Office paper&quot;
+}</pre></details><details class="case" data-result="match"><summary><code>reviewer</code> · <code>submitRequest</code> · <code class="route">POST /requests/101/submit</code></summary><dl class="fields"><div><dt>Роль</dt><dd><code>reviewer</code></dd></div><div><dt>Ожидалось по матрице</dt><dd>HTTP 403</dd></div><div><dt>Получено</dt><dd>HTTP 403</dd></div><div><dt>Тело по эталону</dt><dd>Совпало</dd></div><div><dt>Состояние по эталону</dt><dd>Совпало</dd></div><div><dt>Результат</dt><dd>Совпадение <code>(match)</code></dd></div></dl><p class="data-label">Фактическое тело ответа</p><pre>{
+  &quot;error&quot;: &quot;forbidden&quot;
+}</pre></details><details class="case" data-result="match"><summary><code>observer</code> · <code>submitRequest</code> · <code class="route">POST /requests/101/submit</code></summary><dl class="fields"><div><dt>Роль</dt><dd><code>observer</code></dd></div><div><dt>Ожидалось по матрице</dt><dd>HTTP 403</dd></div><div><dt>Получено</dt><dd>HTTP 403</dd></div><div><dt>Тело по эталону</dt><dd>Совпало</dd></div><div><dt>Состояние по эталону</dt><dd>Совпало</dd></div><div><dt>Результат</dt><dd>Совпадение <code>(match)</code></dd></div></dl><p class="data-label">Фактическое тело ответа</p><pre>{
+  &quot;error&quot;: &quot;forbidden&quot;
+}</pre></details><details class="case" data-result="match"><summary><code>author</code> · <code>approveRequest</code> · <code class="route">POST /requests/102/approve</code></summary><dl class="fields"><div><dt>Роль</dt><dd><code>author</code></dd></div><div><dt>Ожидалось по матрице</dt><dd>HTTP 403</dd></div><div><dt>Получено</dt><dd>HTTP 403</dd></div><div><dt>Тело по эталону</dt><dd>Совпало</dd></div><div><dt>Состояние по эталону</dt><dd>Совпало</dd></div><div><dt>Результат</dt><dd>Совпадение <code>(match)</code></dd></div></dl><p class="data-label">Фактическое тело ответа</p><pre>{
+  &quot;error&quot;: &quot;forbidden&quot;
+}</pre></details><details class="case" data-result="match"><summary><code>observer</code> · <code>approveRequest</code> · <code class="route">POST /requests/102/approve</code></summary><dl class="fields"><div><dt>Роль</dt><dd><code>observer</code></dd></div><div><dt>Ожидалось по матрице</dt><dd>HTTP 403</dd></div><div><dt>Получено</dt><dd>HTTP 403</dd></div><div><dt>Тело по эталону</dt><dd>Совпало</dd></div><div><dt>Состояние по эталону</dt><dd>Совпало</dd></div><div><dt>Результат</dt><dd>Совпадение <code>(match)</code></dd></div></dl><p class="data-label">Фактическое тело ответа</p><pre>{
+  &quot;error&quot;: &quot;forbidden&quot;
+}</pre></details></details></section></main></body></html>

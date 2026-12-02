@@ -1,0 +1,130 @@
+{
+  "observations": [
+    {
+      "role": "author",
+      "method": "GET",
+      "url": "https://requests.example.test/api/requests",
+      "status": 200
+    },
+    {
+      "role": "reviewer",
+      "method": "GET",
+      "url": "https://requests.example.test/api/requests",
+      "status": 200
+    },
+    {
+      "role": "observer",
+      "method": "GET",
+      "url": "https://requests.example.test/api/requests",
+      "status": 200
+    },
+    {
+      "role": "author",
+      "method": "GET",
+      "url": "https://requests.example.test/api/requests/101",
+      "status": 200
+    },
+    {
+      "role": "reviewer",
+      "method": "GET",
+      "url": "https://requests.example.test/api/requests/101",
+      "status": 200
+    },
+    {
+      "role": "observer",
+      "method": "GET",
+      "url": "https://requests.example.test/api/requests/101",
+      "status": 200
+    },
+    {
+      "role": "author",
+      "method": "POST",
+      "url": "https://requests.example.test/api/requests",
+      "status": 201
+    },
+    {
+      "role": "reviewer",
+      "method": "POST",
+      "url": "https://requests.example.test/api/requests",
+      "status": 403
+    },
+    {
+      "role": "observer",
+      "method": "POST",
+      "url": "https://requests.example.test/api/requests",
+      "status": 403
+    },
+    {
+      "role": "author",
+      "method": "PATCH",
+      "url": "https://requests.example.test/api/requests/101",
+      "status": 200
+    },
+    {
+      "role": "reviewer",
+      "method": "PATCH",
+      "url": "https://requests.example.test/api/requests/101",
+      "status": 403
+    },
+    {
+      "role": "observer",
+      "method": "PATCH",
+      "url": "https://requests.example.test/api/requests/101",
+      "status": 403
+    },
+    {
+      "role": "author",
+      "method": "DELETE",
+      "url": "https://requests.example.test/api/requests/101",
+      "status": 204
+    },
+    {
+      "role": "reviewer",
+      "method": "DELETE",
+      "url": "https://requests.example.test/api/requests/101",
+      "status": 403
+    },
+    {
+      "role": "observer",
+      "method": "DELETE",
+      "url": "https://requests.example.test/api/requests/101",
+      "status": 403
+    },
+    {
+      "role": "author",
+      "method": "POST",
+      "url": "https://requests.example.test/api/requests/101/submit",
+      "status": 200
+    },
+    {
+      "role": "reviewer",
+      "method": "POST",
+      "url": "https://requests.example.test/api/requests/101/submit",
+      "status": 403
+    },
+    {
+      "role": "observer",
+      "method": "POST",
+      "url": "https://requests.example.test/api/requests/101/submit",
+      "status": 403
+    },
+    {
+      "role": "author",
+      "method": "POST",
+      "url": "https://requests.example.test/api/requests/102/approve",
+      "status": 403
+    },
+    {
+      "role": "reviewer",
+      "method": "POST",
+      "url": "https://requests.example.test/api/requests/102/approve",
+      "status": 200
+    },
+    {
+      "role": "observer",
+      "method": "POST",
+      "url": "https://requests.example.test/api/requests/102/approve",
+      "status": 403
+    }
+  ]
+}

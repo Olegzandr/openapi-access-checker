@@ -1,0 +1,18 @@
+<!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Проверка прав доступа к HTTP API</title><style>
+* { box-sizing: border-box }
+body { margin: 0; color: #172f32; background: #f3f6f5; font: 16px/1.5 'Segoe UI', sans-serif }
+main { max-width: 1160px; margin: auto; padding: 38px 24px }
+header { border-top: 4px solid #206059; padding-top: 12px }
+h1 { font-size: 2rem; margin: .25em 0 }
+h2 { font-size: 1.3rem; overflow-wrap: anywhere; margin: 0 }
+section { margin: 26px 0; padding: 22px; background: #fff; border: 1px solid #c9d6d4 }
+.scroll { overflow-x: auto }
+table { border-collapse: collapse; width: 100%; font-size: .9rem }
+th,td { border-bottom: 1px solid #d5dedd; padding: 7px 8px; text-align: left; vertical-align: top }
+th { background: #e7efec }
+code { white-space: normal; overflow-wrap: anywhere }
+.finding { color: #803814; font-weight: 600 }
+.missing { color: #585448 }
+small { display: block; color: #405550 }
+@media print { main,section { padding: 0 } section { border: 0 } tr { break-inside: avoid } }
+</style></head><body><main><header><h1>Проверка прав доступа к HTTP API</h1><p>Сопоставление ролевой матрицы с ответами, полученными в тестовых прогонах.</p></header><section><h2>Только владение</h2><small>http://testserver</small><p>Проверено сочетаний роли и операции: <b>2 из 2</b>. Учтено ответов: 3. Совпало: 2. Расхождений 2xx / 403: 1. Других отклонений кода: 0.</p><div class="scroll"><table><thead><tr><th>Роль</th><th>Операция</th><th>Ожидалось</th><th>Получено</th><th>Результат</th></tr></thead><tbody><tr><td>member · своя запись</td><td><code>partialUpdateDocument</code><small>PATCH /api/documents/{id}/</small></td><td>200</td><td>200</td><td class="">Совпадение (1)</td></tr><tr><td>member · чужая запись</td><td><code>partialUpdateDocument</code><small>PATCH /api/documents/{id}/</small></td><td>403</td><td>403, 200</td><td class="finding">Совпадение (1) · Расхождение 2xx / 403 (1)</td></tr></tbody></table></div></section><section><h2>Владение и право на изменение документа</h2><small>http://testserver</small><p>Проверено сочетаний роли и операции: <b>3 из 3</b>. Учтено ответов: 3. Совпало: 3. Расхождений 2xx / 403: 0. Других отклонений кода: 0.</p><div class="scroll"><table><thead><tr><th>Роль</th><th>Операция</th><th>Ожидалось</th><th>Получено</th><th>Результат</th></tr></thead><tbody><tr><td>member · своя запись</td><td><code>partialUpdateDocument</code><small>PATCH /api/documents/{id}/</small></td><td>200</td><td>200</td><td class="">Совпадение (1)</td></tr><tr><td>member · чужая запись · есть change_document</td><td><code>partialUpdateDocument</code><small>PATCH /api/documents/{id}/</small></td><td>200</td><td>200</td><td class="">Совпадение (1)</td></tr><tr><td>member · чужая запись · нет change_document</td><td><code>partialUpdateDocument</code><small>PATCH /api/documents/{id}/</small></td><td>403</td><td>403</td><td class="">Совпадение (1)</td></tr></tbody></table></div></section></main></body></html>

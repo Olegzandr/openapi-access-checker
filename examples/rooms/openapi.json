@@ -1,0 +1,45 @@
+{
+  "openapi": "3.0.3",
+  "info": {"title": "Бронирование переговорных", "version": "1.0.0"},
+  "paths": {
+    "/rooms/{room_id}": {
+      "parameters": [{"$ref": "#/components/parameters/RoomId"}],
+      "get": {
+        "operationId": "readRoom",
+        "responses": {
+          "200": {"description": "Сведения о комнате"},
+          "403": {"description": "Тестовая роль не распознана"},
+          "404": {"description": "Комната отсутствует"}
+        }
+      }
+    },
+    "/rooms/{room_id}/bookings": {
+      "parameters": [{"$ref": "#/components/parameters/RoomId"}],
+      "post": {
+        "operationId": "reserveRoom",
+        "responses": {
+          "201": {"description": "Бронь создана"},
+          "403": {"description": "Создание брони запрещено роли"},
+          "404": {"description": "Комната отсутствует"},
+          "409": {"description": "Комната уже занята"}
+        }
+      }
+    },
+    "/bookings/{booking_id}": {
+      "parameters": [{"name": "booking_id", "in": "path", "required": true, "schema": {"type": "integer"}}],
+      "delete": {
+        "operationId": "cancelBooking",
+        "responses": {
+          "204": {"description": "Бронь отменена"},
+          "403": {"description": "Отмена брони запрещена роли"},
+          "404": {"description": "Бронь отсутствует"}
+        }
+      }
+    }
+  },
+  "components": {
+    "parameters": {
+      "RoomId": {"name": "room_id", "in": "path", "required": true, "schema": {"type": "integer"}}
+    }
+  }
+}

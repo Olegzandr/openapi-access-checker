@@ -1,0 +1,13 @@
+{
+  "roles": ["author", "reviewer", "observer"],
+  "defaultDeny": 403,
+  "operations": {
+    "listRequests":   {"author": 200, "reviewer": 200, "observer": 200},
+    "getRequest":     {"author": 200, "reviewer": 200, "observer": 200},
+    "createRequest":  {"author": 201},
+    "updateDraft":    {"author": 200},
+    "deleteDraft":    {"author": 204},
+    "submitRequest":  {"author": 200},
+    "approveRequest": {"reviewer": 200}
+  }
+}

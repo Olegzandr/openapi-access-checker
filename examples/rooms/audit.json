@@ -1,0 +1,114 @@
+{
+  "service_url": "https://rooms.example.test/meeting",
+  "summary": {
+    "total_cells": 6,
+    "observed_cells": 5,
+    "missing_cells": 1,
+    "cells_with_differences": 1,
+    "received_observations": 6,
+    "included_observations": 6,
+    "excluded_observations": 0,
+    "match": 5,
+    "access_difference": 0,
+    "response_difference": 1
+  },
+  "interpretation": "Сопоставлены коды ответов. Переход между 2xx и 403 требует проверки причины. Для ячеек без наблюдений результат проверки доступа неизвестен.",
+  "cells": [
+    {
+      "operationId": "readRoom",
+      "method": "GET",
+      "path": "/rooms/{room_id}",
+      "role": "booker",
+      "expected": 200,
+      "coverage": "observed",
+      "observations": [
+        {
+          "index": 1,
+          "status": 200,
+          "status_kind": "success",
+          "result": "match"
+        }
+      ]
+    },
+    {
+      "operationId": "readRoom",
+      "method": "GET",
+      "path": "/rooms/{room_id}",
+      "role": "viewer",
+      "expected": 200,
+      "coverage": "observed",
+      "observations": [
+        {
+          "index": 2,
+          "status": 200,
+          "status_kind": "success",
+          "result": "match"
+        }
+      ]
+    },
+    {
+      "operationId": "reserveRoom",
+      "method": "POST",
+      "path": "/rooms/{room_id}/bookings",
+      "role": "booker",
+      "expected": 201,
+      "coverage": "observed",
+      "observations": [
+        {
+          "index": 4,
+          "status": 201,
+          "status_kind": "success",
+          "result": "match"
+        },
+        {
+          "index": 5,
+          "status": 409,
+          "status_kind": "conflict",
+          "result": "response_difference"
+        }
+      ]
+    },
+    {
+      "operationId": "reserveRoom",
+      "method": "POST",
+      "path": "/rooms/{room_id}/bookings",
+      "role": "viewer",
+      "expected": 403,
+      "coverage": "observed",
+      "observations": [
+        {
+          "index": 3,
+          "status": 403,
+          "status_kind": "forbidden",
+          "result": "match"
+        }
+      ]
+    },
+    {
+      "operationId": "cancelBooking",
+      "method": "DELETE",
+      "path": "/bookings/{booking_id}",
+      "role": "booker",
+      "expected": 204,
+      "coverage": "observed",
+      "observations": [
+        {
+          "index": 6,
+          "status": 204,
+          "status_kind": "success",
+          "result": "match"
+        }
+      ]
+    },
+    {
+      "operationId": "cancelBooking",
+      "method": "DELETE",
+      "path": "/bookings/{booking_id}",
+      "role": "viewer",
+      "expected": 403,
+      "coverage": "missing",
+      "observations": []
+    }
+  ],
+  "excluded": []
+}

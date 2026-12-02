@@ -1,0 +1,355 @@
+{
+  "service_url": "https://requests.example.test/api",
+  "summary": {
+    "total_cells": 21,
+    "observed_cells": 21,
+    "missing_cells": 0,
+    "cells_with_differences": 0,
+    "received_observations": 21,
+    "included_observations": 21,
+    "excluded_observations": 0,
+    "match": 21,
+    "access_difference": 0,
+    "response_difference": 0
+  },
+  "interpretation": "Сопоставлены коды ответов. Переход между 2xx и 403 требует проверки причины. Для ячеек без наблюдений результат проверки доступа неизвестен.",
+  "cells": [
+    {
+      "operationId": "listRequests",
+      "method": "GET",
+      "path": "/requests",
+      "role": "author",
+      "expected": 200,
+      "coverage": "observed",
+      "observations": [
+        {
+          "index": 1,
+          "status": 200,
+          "status_kind": "success",
+          "result": "match"
+        }
+      ]
+    },
+    {
+      "operationId": "listRequests",
+      "method": "GET",
+      "path": "/requests",
+      "role": "reviewer",
+      "expected": 200,
+      "coverage": "observed",
+      "observations": [
+        {
+          "index": 2,
+          "status": 200,
+          "status_kind": "success",
+          "result": "match"
+        }
+      ]
+    },
+    {
+      "operationId": "listRequests",
+      "method": "GET",
+      "path": "/requests",
+      "role": "observer",
+      "expected": 200,
+      "coverage": "observed",
+      "observations": [
+        {
+          "index": 3,
+          "status": 200,
+          "status_kind": "success",
+          "result": "match"
+        }
+      ]
+    },
+    {
+      "operationId": "createRequest",
+      "method": "POST",
+      "path": "/requests",
+      "role": "author",
+      "expected": 201,
+      "coverage": "observed",
+      "observations": [
+        {
+          "index": 7,
+          "status": 201,
+          "status_kind": "success",
+          "result": "match"
+        }
+      ]
+    },
+    {
+      "operationId": "createRequest",
+      "method": "POST",
+      "path": "/requests",
+      "role": "reviewer",
+      "expected": 403,
+      "coverage": "observed",
+      "observations": [
+        {
+          "index": 8,
+          "status": 403,
+          "status_kind": "forbidden",
+          "result": "match"
+        }
+      ]
+    },
+    {
+      "operationId": "createRequest",
+      "method": "POST",
+      "path": "/requests",
+      "role": "observer",
+      "expected": 403,
+      "coverage": "observed",
+      "observations": [
+        {
+          "index": 9,
+          "status": 403,
+          "status_kind": "forbidden",
+          "result": "match"
+        }
+      ]
+    },
+    {
+      "operationId": "getRequest",
+      "method": "GET",
+      "path": "/requests/{request_id}",
+      "role": "author",
+      "expected": 200,
+      "coverage": "observed",
+      "observations": [
+        {
+          "index": 4,
+          "status": 200,
+          "status_kind": "success",
+          "result": "match"
+        }
+      ]
+    },
+    {
+      "operationId": "getRequest",
+      "method": "GET",
+      "path": "/requests/{request_id}",
+      "role": "reviewer",
+      "expected": 200,
+      "coverage": "observed",
+      "observations": [
+        {
+          "index": 5,
+          "status": 200,
+          "status_kind": "success",
+          "result": "match"
+        }
+      ]
+    },
+    {
+      "operationId": "getRequest",
+      "method": "GET",
+      "path": "/requests/{request_id}",
+      "role": "observer",
+      "expected": 200,
+      "coverage": "observed",
+      "observations": [
+        {
+          "index": 6,
+          "status": 200,
+          "status_kind": "success",
+          "result": "match"
+        }
+      ]
+    },
+    {
+      "operationId": "updateDraft",
+      "method": "PATCH",
+      "path": "/requests/{request_id}",
+      "role": "author",
+      "expected": 200,
+      "coverage": "observed",
+      "observations": [
+        {
+          "index": 10,
+          "status": 200,
+          "status_kind": "success",
+          "result": "match"
+        }
+      ]
+    },
+    {
+      "operationId": "updateDraft",
+      "method": "PATCH",
+      "path": "/requests/{request_id}",
+      "role": "reviewer",
+      "expected": 403,
+      "coverage": "observed",
+      "observations": [
+        {
+          "index": 11,
+          "status": 403,
+          "status_kind": "forbidden",
+          "result": "match"
+        }
+      ]
+    },
+    {
+      "operationId": "updateDraft",
+      "method": "PATCH",
+      "path": "/requests/{request_id}",
+      "role": "observer",
+      "expected": 403,
+      "coverage": "observed",
+      "observations": [
+        {
+          "index": 12,
+          "status": 403,
+          "status_kind": "forbidden",
+          "result": "match"
+        }
+      ]
+    },
+    {
+      "operationId": "deleteDraft",
+      "method": "DELETE",
+      "path": "/requests/{request_id}",
+      "role": "author",
+      "expected": 204,
+      "coverage": "observed",
+      "observations": [
+        {
+          "index": 13,
+          "status": 204,
+          "status_kind": "success",
+          "result": "match"
+        }
+      ]
+    },
+    {
+      "operationId": "deleteDraft",
+      "method": "DELETE",
+      "path": "/requests/{request_id}",
+      "role": "reviewer",
+      "expected": 403,
+      "coverage": "observed",
+      "observations": [
+        {
+          "index": 14,
+          "status": 403,
+          "status_kind": "forbidden",
+          "result": "match"
+        }
+      ]
+    },
+    {
+      "operationId": "deleteDraft",
+      "method": "DELETE",
+      "path": "/requests/{request_id}",
+      "role": "observer",
+      "expected": 403,
+      "coverage": "observed",
+      "observations": [
+        {
+          "index": 15,
+          "status": 403,
+          "status_kind": "forbidden",
+          "result": "match"
+        }
+      ]
+    },
+    {
+      "operationId": "submitRequest",
+      "method": "POST",
+      "path": "/requests/{request_id}/submit",
+      "role": "author",
+      "expected": 200,
+      "coverage": "observed",
+      "observations": [
+        {
+          "index": 16,
+          "status": 200,
+          "status_kind": "success",
+          "result": "match"
+        }
+      ]
+    },
+    {
+      "operationId": "submitRequest",
+      "method": "POST",
+      "path": "/requests/{request_id}/submit",
+      "role": "reviewer",
+      "expected": 403,
+      "coverage": "observed",
+      "observations": [
+        {
+          "index": 17,
+          "status": 403,
+          "status_kind": "forbidden",
+          "result": "match"
+        }
+      ]
+    },
+    {
+      "operationId": "submitRequest",
+      "method": "POST",
+      "path": "/requests/{request_id}/submit",
+      "role": "observer",
+      "expected": 403,
+      "coverage": "observed",
+      "observations": [
+        {
+          "index": 18,
+          "status": 403,
+          "status_kind": "forbidden",
+          "result": "match"
+        }
+      ]
+    },
+    {
+      "operationId": "approveRequest",
+      "method": "POST",
+      "path": "/requests/{request_id}/approve",
+      "role": "author",
+      "expected": 403,
+      "coverage": "observed",
+      "observations": [
+        {
+          "index": 19,
+          "status": 403,
+          "status_kind": "forbidden",
+          "result": "match"
+        }
+      ]
+    },
+    {
+      "operationId": "approveRequest",
+      "method": "POST",
+      "path": "/requests/{request_id}/approve",
+      "role": "reviewer",
+      "expected": 200,
+      "coverage": "observed",
+      "observations": [
+        {
+          "index": 20,
+          "status": 200,
+          "status_kind": "success",
+          "result": "match"
+        }
+      ]
+    },
+    {
+      "operationId": "approveRequest",
+      "method": "POST",
+      "path": "/requests/{request_id}/approve",
+      "role": "observer",
+      "expected": 403,
+      "coverage": "observed",
+      "observations": [
+        {
+          "index": 21,
+          "status": 403,
+          "status_kind": "forbidden",
+          "result": "match"
+        }
+      ]
+    }
+  ],
+  "excluded": []
+}

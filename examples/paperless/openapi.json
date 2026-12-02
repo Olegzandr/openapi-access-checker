@@ -1,0 +1,1070 @@
+{
+  "openapi": "3.0.2",
+  "info": {
+    "title": "Paperless-ngx: document PATCH projection",
+    "version": "2.14.7"
+  },
+  "paths": {
+    "/api/documents/{id}/": {
+      "patch": {
+        "operationId": "partialUpdateDocument",
+        "description": "",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "description": "A unique integer value identifying this document.",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "id__in",
+            "required": false,
+            "in": "query",
+            "description": "id__in",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "id",
+            "required": false,
+            "in": "query",
+            "description": "id",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "title__istartswith",
+            "required": false,
+            "in": "query",
+            "description": "title__istartswith",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "title__iendswith",
+            "required": false,
+            "in": "query",
+            "description": "title__iendswith",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "title__icontains",
+            "required": false,
+            "in": "query",
+            "description": "title__icontains",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "title__iexact",
+            "required": false,
+            "in": "query",
+            "description": "title__iexact",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "content__istartswith",
+            "required": false,
+            "in": "query",
+            "description": "content__istartswith",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "content__iendswith",
+            "required": false,
+            "in": "query",
+            "description": "content__iendswith",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "content__icontains",
+            "required": false,
+            "in": "query",
+            "description": "content__icontains",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "content__iexact",
+            "required": false,
+            "in": "query",
+            "description": "content__iexact",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "archive_serial_number",
+            "required": false,
+            "in": "query",
+            "description": "archive_serial_number",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "archive_serial_number__gt",
+            "required": false,
+            "in": "query",
+            "description": "archive_serial_number__gt",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "archive_serial_number__gte",
+            "required": false,
+            "in": "query",
+            "description": "archive_serial_number__gte",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "archive_serial_number__lt",
+            "required": false,
+            "in": "query",
+            "description": "archive_serial_number__lt",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "archive_serial_number__lte",
+            "required": false,
+            "in": "query",
+            "description": "archive_serial_number__lte",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "archive_serial_number__isnull",
+            "required": false,
+            "in": "query",
+            "description": "archive_serial_number__isnull",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "created__year",
+            "required": false,
+            "in": "query",
+            "description": "created__year",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "created__month",
+            "required": false,
+            "in": "query",
+            "description": "created__month",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "created__day",
+            "required": false,
+            "in": "query",
+            "description": "created__day",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "created__date__gt",
+            "required": false,
+            "in": "query",
+            "description": "created__date__gt",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "created__gt",
+            "required": false,
+            "in": "query",
+            "description": "created__gt",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "created__date__lt",
+            "required": false,
+            "in": "query",
+            "description": "created__date__lt",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "created__lt",
+            "required": false,
+            "in": "query",
+            "description": "created__lt",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "added__year",
+            "required": false,
+            "in": "query",
+            "description": "added__year",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "added__month",
+            "required": false,
+            "in": "query",
+            "description": "added__month",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "added__day",
+            "required": false,
+            "in": "query",
+            "description": "added__day",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "added__date__gt",
+            "required": false,
+            "in": "query",
+            "description": "added__date__gt",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "added__gt",
+            "required": false,
+            "in": "query",
+            "description": "added__gt",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "added__date__lt",
+            "required": false,
+            "in": "query",
+            "description": "added__date__lt",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "added__lt",
+            "required": false,
+            "in": "query",
+            "description": "added__lt",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "modified__year",
+            "required": false,
+            "in": "query",
+            "description": "modified__year",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "modified__month",
+            "required": false,
+            "in": "query",
+            "description": "modified__month",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "modified__day",
+            "required": false,
+            "in": "query",
+            "description": "modified__day",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "modified__date__gt",
+            "required": false,
+            "in": "query",
+            "description": "modified__date__gt",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "modified__gt",
+            "required": false,
+            "in": "query",
+            "description": "modified__gt",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "modified__date__lt",
+            "required": false,
+            "in": "query",
+            "description": "modified__date__lt",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "modified__lt",
+            "required": false,
+            "in": "query",
+            "description": "modified__lt",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "original_filename__istartswith",
+            "required": false,
+            "in": "query",
+            "description": "original_filename__istartswith",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "original_filename__iendswith",
+            "required": false,
+            "in": "query",
+            "description": "original_filename__iendswith",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "original_filename__icontains",
+            "required": false,
+            "in": "query",
+            "description": "original_filename__icontains",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "original_filename__iexact",
+            "required": false,
+            "in": "query",
+            "description": "original_filename__iexact",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "checksum__istartswith",
+            "required": false,
+            "in": "query",
+            "description": "checksum__istartswith",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "checksum__iendswith",
+            "required": false,
+            "in": "query",
+            "description": "checksum__iendswith",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "checksum__icontains",
+            "required": false,
+            "in": "query",
+            "description": "checksum__icontains",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "checksum__iexact",
+            "required": false,
+            "in": "query",
+            "description": "checksum__iexact",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "correspondent__isnull",
+            "required": false,
+            "in": "query",
+            "description": "correspondent__isnull",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "correspondent__id__in",
+            "required": false,
+            "in": "query",
+            "description": "correspondent__id__in",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "correspondent__id",
+            "required": false,
+            "in": "query",
+            "description": "correspondent__id",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "correspondent__name__istartswith",
+            "required": false,
+            "in": "query",
+            "description": "correspondent__name__istartswith",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "correspondent__name__iendswith",
+            "required": false,
+            "in": "query",
+            "description": "correspondent__name__iendswith",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "correspondent__name__icontains",
+            "required": false,
+            "in": "query",
+            "description": "correspondent__name__icontains",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "correspondent__name__iexact",
+            "required": false,
+            "in": "query",
+            "description": "correspondent__name__iexact",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "tags__id__in",
+            "required": false,
+            "in": "query",
+            "description": "tags__id__in",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "tags__id",
+            "required": false,
+            "in": "query",
+            "description": "tags__id",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "tags__name__istartswith",
+            "required": false,
+            "in": "query",
+            "description": "tags__name__istartswith",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "tags__name__iendswith",
+            "required": false,
+            "in": "query",
+            "description": "tags__name__iendswith",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "tags__name__icontains",
+            "required": false,
+            "in": "query",
+            "description": "tags__name__icontains",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "tags__name__iexact",
+            "required": false,
+            "in": "query",
+            "description": "tags__name__iexact",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "document_type__isnull",
+            "required": false,
+            "in": "query",
+            "description": "document_type__isnull",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "document_type__id__in",
+            "required": false,
+            "in": "query",
+            "description": "document_type__id__in",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "document_type__id",
+            "required": false,
+            "in": "query",
+            "description": "document_type__id",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "document_type__name__istartswith",
+            "required": false,
+            "in": "query",
+            "description": "document_type__name__istartswith",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "document_type__name__iendswith",
+            "required": false,
+            "in": "query",
+            "description": "document_type__name__iendswith",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "document_type__name__icontains",
+            "required": false,
+            "in": "query",
+            "description": "document_type__name__icontains",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "document_type__name__iexact",
+            "required": false,
+            "in": "query",
+            "description": "document_type__name__iexact",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "storage_path__isnull",
+            "required": false,
+            "in": "query",
+            "description": "storage_path__isnull",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "storage_path__id__in",
+            "required": false,
+            "in": "query",
+            "description": "storage_path__id__in",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "storage_path__id",
+            "required": false,
+            "in": "query",
+            "description": "storage_path__id",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "storage_path__name__istartswith",
+            "required": false,
+            "in": "query",
+            "description": "storage_path__name__istartswith",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "storage_path__name__iendswith",
+            "required": false,
+            "in": "query",
+            "description": "storage_path__name__iendswith",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "storage_path__name__icontains",
+            "required": false,
+            "in": "query",
+            "description": "storage_path__name__icontains",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "storage_path__name__iexact",
+            "required": false,
+            "in": "query",
+            "description": "storage_path__name__iexact",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "owner__isnull",
+            "required": false,
+            "in": "query",
+            "description": "owner__isnull",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "owner__id__in",
+            "required": false,
+            "in": "query",
+            "description": "owner__id__in",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "owner__id",
+            "required": false,
+            "in": "query",
+            "description": "owner__id",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "custom_fields__icontains",
+            "required": false,
+            "in": "query",
+            "description": "custom_fields__icontains",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "is_tagged",
+            "required": false,
+            "in": "query",
+            "description": "Is tagged",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "tags__id__all",
+            "required": false,
+            "in": "query",
+            "description": "tags__id__all",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "tags__id__none",
+            "required": false,
+            "in": "query",
+            "description": "tags__id__none",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "correspondent__id__none",
+            "required": false,
+            "in": "query",
+            "description": "correspondent__id__none",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "document_type__id__none",
+            "required": false,
+            "in": "query",
+            "description": "document_type__id__none",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "storage_path__id__none",
+            "required": false,
+            "in": "query",
+            "description": "storage_path__id__none",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "is_in_inbox",
+            "required": false,
+            "in": "query",
+            "description": "is_in_inbox",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "title_content",
+            "required": false,
+            "in": "query",
+            "description": "title_content",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "owner__id__none",
+            "required": false,
+            "in": "query",
+            "description": "owner__id__none",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "custom_fields__id__all",
+            "required": false,
+            "in": "query",
+            "description": "custom_fields__id__all",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "custom_fields__id__none",
+            "required": false,
+            "in": "query",
+            "description": "custom_fields__id__none",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "custom_fields__id__in",
+            "required": false,
+            "in": "query",
+            "description": "custom_fields__id__in",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "has_custom_fields",
+            "required": false,
+            "in": "query",
+            "description": "Has custom field",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "custom_field_query",
+            "required": false,
+            "in": "query",
+            "description": "custom_field_query",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "shared_by__id",
+            "required": false,
+            "in": "query",
+            "description": "shared_by__id",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "search",
+            "required": false,
+            "in": "query",
+            "description": "A search term.",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "ordering",
+            "required": false,
+            "in": "query",
+            "description": "Which field to use when ordering the results.",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Document"
+              }
+            },
+            "application/x-www-form-urlencoded": {
+              "schema": {
+                "$ref": "#/components/schemas/Document"
+              }
+            },
+            "multipart/form-data": {
+              "schema": {
+                "$ref": "#/components/schemas/Document"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Document"
+                }
+              }
+            },
+            "description": ""
+          }
+        },
+        "tags": [
+          "api"
+        ]
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "Document": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "integer",
+            "readOnly": true
+          },
+          "correspondent": {
+            "type": "string",
+            "nullable": true
+          },
+          "document_type": {
+            "type": "string",
+            "nullable": true
+          },
+          "storage_path": {
+            "type": "string",
+            "nullable": true
+          },
+          "title": {
+            "type": "string",
+            "maxLength": 128
+          },
+          "content": {
+            "type": "string",
+            "description": "The raw, text-only data of the document. This field is primarily used for searching."
+          },
+          "tags": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "created": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "created_date": {
+            "type": "string",
+            "format": "date"
+          },
+          "modified": {
+            "type": "string",
+            "format": "date-time",
+            "readOnly": true
+          },
+          "added": {
+            "type": "string",
+            "format": "date-time",
+            "readOnly": true
+          },
+          "deleted_at": {
+            "type": "string",
+            "format": "date-time",
+            "nullable": true
+          },
+          "archive_serial_number": {
+            "type": "integer",
+            "maximum": 4294967295,
+            "format": "int64",
+            "nullable": true,
+            "description": "The position of this document in your physical document archive.",
+            "minimum": 0
+          },
+          "original_file_name": {
+            "type": "string",
+            "readOnly": true
+          },
+          "archived_file_name": {
+            "type": "string",
+            "readOnly": true
+          },
+          "owner": {
+            "type": "integer",
+            "nullable": true
+          },
+          "permissions": {
+            "type": "string",
+            "readOnly": true
+          },
+          "set_permissions": {
+            "type": "object",
+            "writeOnly": true
+          },
+          "notes": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "integer",
+                  "readOnly": true
+                },
+                "deleted_at": {
+                  "type": "string",
+                  "format": "date-time",
+                  "nullable": true
+                },
+                "restored_at": {
+                  "type": "string",
+                  "format": "date-time",
+                  "nullable": true
+                },
+                "transaction_id": {
+                  "type": "string",
+                  "format": "uuid",
+                  "nullable": true
+                },
+                "note": {
+                  "type": "string",
+                  "description": "Note for the document"
+                },
+                "created": {
+                  "type": "string",
+                  "format": "date-time"
+                },
+                "document": {
+                  "type": "integer",
+                  "nullable": true
+                },
+                "user": {
+                  "type": "integer",
+                  "nullable": true
+                }
+              }
+            },
+            "readOnly": true
+          },
+          "custom_fields": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "value": {
+                  "type": "string",
+                  "nullable": true
+                },
+                "field": {
+                  "type": "integer"
+                }
+              },
+              "required": [
+                "value",
+                "field"
+              ]
+            }
+          },
+          "remove_inbox_tags": {
+            "type": "boolean",
+            "writeOnly": true,
+            "nullable": true,
+            "default": false
+          },
+          "page_count": {
+            "type": "string",
+            "readOnly": true
+          },
+          "mime_type": {
+            "type": "string",
+            "readOnly": true
+          }
+        },
+        "required": [
+          "correspondent",
+          "document_type",
+          "storage_path",
+          "tags"
+        ]
+      }
+    }
+  }
+}

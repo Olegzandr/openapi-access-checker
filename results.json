@@ -1,0 +1,1488 @@
+{
+  "runs": [
+    {
+      "mode": "baseline",
+      "total": 21,
+      "summary": {
+        "match": 21
+      },
+      "rows": [
+        {
+          "role": "author",
+          "operationId": "listRequests",
+          "method": "GET",
+          "path": "/requests",
+          "expected": 200,
+          "actual": 200,
+          "body": {
+            "items": [
+              {
+                "id": 101,
+                "status": "draft",
+                "title": "Office paper"
+              },
+              {
+                "id": 102,
+                "status": "submitted",
+                "title": "Archive access"
+              }
+            ]
+          },
+          "result": "match",
+          "body_ok": true,
+          "state_ok": true,
+          "detail": []
+        },
+        {
+          "role": "reviewer",
+          "operationId": "listRequests",
+          "method": "GET",
+          "path": "/requests",
+          "expected": 200,
+          "actual": 200,
+          "body": {
+            "items": [
+              {
+                "id": 101,
+                "status": "draft",
+                "title": "Office paper"
+              },
+              {
+                "id": 102,
+                "status": "submitted",
+                "title": "Archive access"
+              }
+            ]
+          },
+          "result": "match",
+          "body_ok": true,
+          "state_ok": true,
+          "detail": []
+        },
+        {
+          "role": "observer",
+          "operationId": "listRequests",
+          "method": "GET",
+          "path": "/requests",
+          "expected": 200,
+          "actual": 200,
+          "body": {
+            "items": [
+              {
+                "id": 101,
+                "status": "draft",
+                "title": "Office paper"
+              },
+              {
+                "id": 102,
+                "status": "submitted",
+                "title": "Archive access"
+              }
+            ]
+          },
+          "result": "match",
+          "body_ok": true,
+          "state_ok": true,
+          "detail": []
+        },
+        {
+          "role": "author",
+          "operationId": "getRequest",
+          "method": "GET",
+          "path": "/requests/101",
+          "expected": 200,
+          "actual": 200,
+          "body": {
+            "id": 101,
+            "status": "draft",
+            "title": "Office paper"
+          },
+          "result": "match",
+          "body_ok": true,
+          "state_ok": true,
+          "detail": []
+        },
+        {
+          "role": "reviewer",
+          "operationId": "getRequest",
+          "method": "GET",
+          "path": "/requests/101",
+          "expected": 200,
+          "actual": 200,
+          "body": {
+            "id": 101,
+            "status": "draft",
+            "title": "Office paper"
+          },
+          "result": "match",
+          "body_ok": true,
+          "state_ok": true,
+          "detail": []
+        },
+        {
+          "role": "observer",
+          "operationId": "getRequest",
+          "method": "GET",
+          "path": "/requests/101",
+          "expected": 200,
+          "actual": 200,
+          "body": {
+            "id": 101,
+            "status": "draft",
+            "title": "Office paper"
+          },
+          "result": "match",
+          "body_ok": true,
+          "state_ok": true,
+          "detail": []
+        },
+        {
+          "role": "author",
+          "operationId": "createRequest",
+          "method": "POST",
+          "path": "/requests",
+          "expected": 201,
+          "actual": 201,
+          "body": {
+            "id": 103,
+            "status": "draft",
+            "title": "Training course"
+          },
+          "result": "match",
+          "body_ok": true,
+          "state_ok": true,
+          "detail": []
+        },
+        {
+          "role": "reviewer",
+          "operationId": "createRequest",
+          "method": "POST",
+          "path": "/requests",
+          "expected": 403,
+          "actual": 403,
+          "body": {
+            "error": "forbidden"
+          },
+          "result": "match",
+          "body_ok": true,
+          "state_ok": true,
+          "detail": []
+        },
+        {
+          "role": "observer",
+          "operationId": "createRequest",
+          "method": "POST",
+          "path": "/requests",
+          "expected": 403,
+          "actual": 403,
+          "body": {
+            "error": "forbidden"
+          },
+          "result": "match",
+          "body_ok": true,
+          "state_ok": true,
+          "detail": []
+        },
+        {
+          "role": "author",
+          "operationId": "updateDraft",
+          "method": "PATCH",
+          "path": "/requests/101",
+          "expected": 200,
+          "actual": 200,
+          "body": {
+            "id": 101,
+            "status": "draft",
+            "title": "Printer paper"
+          },
+          "result": "match",
+          "body_ok": true,
+          "state_ok": true,
+          "detail": []
+        },
+        {
+          "role": "reviewer",
+          "operationId": "updateDraft",
+          "method": "PATCH",
+          "path": "/requests/101",
+          "expected": 403,
+          "actual": 403,
+          "body": {
+            "error": "forbidden"
+          },
+          "result": "match",
+          "body_ok": true,
+          "state_ok": true,
+          "detail": []
+        },
+        {
+          "role": "observer",
+          "operationId": "updateDraft",
+          "method": "PATCH",
+          "path": "/requests/101",
+          "expected": 403,
+          "actual": 403,
+          "body": {
+            "error": "forbidden"
+          },
+          "result": "match",
+          "body_ok": true,
+          "state_ok": true,
+          "detail": []
+        },
+        {
+          "role": "author",
+          "operationId": "deleteDraft",
+          "method": "DELETE",
+          "path": "/requests/101",
+          "expected": 204,
+          "actual": 204,
+          "body": null,
+          "result": "match",
+          "body_ok": true,
+          "state_ok": true,
+          "detail": []
+        },
+        {
+          "role": "reviewer",
+          "operationId": "deleteDraft",
+          "method": "DELETE",
+          "path": "/requests/101",
+          "expected": 403,
+          "actual": 403,
+          "body": {
+            "error": "forbidden"
+          },
+          "result": "match",
+          "body_ok": true,
+          "state_ok": true,
+          "detail": []
+        },
+        {
+          "role": "observer",
+          "operationId": "deleteDraft",
+          "method": "DELETE",
+          "path": "/requests/101",
+          "expected": 403,
+          "actual": 403,
+          "body": {
+            "error": "forbidden"
+          },
+          "result": "match",
+          "body_ok": true,
+          "state_ok": true,
+          "detail": []
+        },
+        {
+          "role": "author",
+          "operationId": "submitRequest",
+          "method": "POST",
+          "path": "/requests/101/submit",
+          "expected": 200,
+          "actual": 200,
+          "body": {
+            "id": 101,
+            "status": "submitted",
+            "title": "Office paper"
+          },
+          "result": "match",
+          "body_ok": true,
+          "state_ok": true,
+          "detail": []
+        },
+        {
+          "role": "reviewer",
+          "operationId": "submitRequest",
+          "method": "POST",
+          "path": "/requests/101/submit",
+          "expected": 403,
+          "actual": 403,
+          "body": {
+            "error": "forbidden"
+          },
+          "result": "match",
+          "body_ok": true,
+          "state_ok": true,
+          "detail": []
+        },
+        {
+          "role": "observer",
+          "operationId": "submitRequest",
+          "method": "POST",
+          "path": "/requests/101/submit",
+          "expected": 403,
+          "actual": 403,
+          "body": {
+            "error": "forbidden"
+          },
+          "result": "match",
+          "body_ok": true,
+          "state_ok": true,
+          "detail": []
+        },
+        {
+          "role": "author",
+          "operationId": "approveRequest",
+          "method": "POST",
+          "path": "/requests/102/approve",
+          "expected": 403,
+          "actual": 403,
+          "body": {
+            "error": "forbidden"
+          },
+          "result": "match",
+          "body_ok": true,
+          "state_ok": true,
+          "detail": []
+        },
+        {
+          "role": "reviewer",
+          "operationId": "approveRequest",
+          "method": "POST",
+          "path": "/requests/102/approve",
+          "expected": 200,
+          "actual": 200,
+          "body": {
+            "id": 102,
+            "status": "approved",
+            "title": "Archive access"
+          },
+          "result": "match",
+          "body_ok": true,
+          "state_ok": true,
+          "detail": []
+        },
+        {
+          "role": "observer",
+          "operationId": "approveRequest",
+          "method": "POST",
+          "path": "/requests/102/approve",
+          "expected": 403,
+          "actual": 403,
+          "body": {
+            "error": "forbidden"
+          },
+          "result": "match",
+          "body_ok": true,
+          "state_ok": true,
+          "detail": []
+        }
+      ]
+    },
+    {
+      "mode": "tightened",
+      "total": 21,
+      "summary": {
+        "match": 20,
+        "access_difference": 1
+      },
+      "rows": [
+        {
+          "role": "author",
+          "operationId": "listRequests",
+          "method": "GET",
+          "path": "/requests",
+          "expected": 200,
+          "actual": 200,
+          "body": {
+            "items": [
+              {
+                "id": 101,
+                "status": "draft",
+                "title": "Office paper"
+              },
+              {
+                "id": 102,
+                "status": "submitted",
+                "title": "Archive access"
+              }
+            ]
+          },
+          "result": "match",
+          "body_ok": true,
+          "state_ok": true,
+          "detail": []
+        },
+        {
+          "role": "reviewer",
+          "operationId": "listRequests",
+          "method": "GET",
+          "path": "/requests",
+          "expected": 200,
+          "actual": 200,
+          "body": {
+            "items": [
+              {
+                "id": 101,
+                "status": "draft",
+                "title": "Office paper"
+              },
+              {
+                "id": 102,
+                "status": "submitted",
+                "title": "Archive access"
+              }
+            ]
+          },
+          "result": "match",
+          "body_ok": true,
+          "state_ok": true,
+          "detail": []
+        },
+        {
+          "role": "observer",
+          "operationId": "listRequests",
+          "method": "GET",
+          "path": "/requests",
+          "expected": 200,
+          "actual": 200,
+          "body": {
+            "items": [
+              {
+                "id": 101,
+                "status": "draft",
+                "title": "Office paper"
+              },
+              {
+                "id": 102,
+                "status": "submitted",
+                "title": "Archive access"
+              }
+            ]
+          },
+          "result": "match",
+          "body_ok": true,
+          "state_ok": true,
+          "detail": []
+        },
+        {
+          "role": "author",
+          "operationId": "getRequest",
+          "method": "GET",
+          "path": "/requests/101",
+          "expected": 200,
+          "actual": 200,
+          "body": {
+            "id": 101,
+            "status": "draft",
+            "title": "Office paper"
+          },
+          "result": "match",
+          "body_ok": true,
+          "state_ok": true,
+          "detail": []
+        },
+        {
+          "role": "reviewer",
+          "operationId": "getRequest",
+          "method": "GET",
+          "path": "/requests/101",
+          "expected": 200,
+          "actual": 200,
+          "body": {
+            "id": 101,
+            "status": "draft",
+            "title": "Office paper"
+          },
+          "result": "match",
+          "body_ok": true,
+          "state_ok": true,
+          "detail": []
+        },
+        {
+          "role": "observer",
+          "operationId": "getRequest",
+          "method": "GET",
+          "path": "/requests/101",
+          "expected": 200,
+          "actual": 200,
+          "body": {
+            "id": 101,
+            "status": "draft",
+            "title": "Office paper"
+          },
+          "result": "match",
+          "body_ok": true,
+          "state_ok": true,
+          "detail": []
+        },
+        {
+          "role": "author",
+          "operationId": "createRequest",
+          "method": "POST",
+          "path": "/requests",
+          "expected": 201,
+          "actual": 201,
+          "body": {
+            "id": 103,
+            "status": "draft",
+            "title": "Training course"
+          },
+          "result": "match",
+          "body_ok": true,
+          "state_ok": true,
+          "detail": []
+        },
+        {
+          "role": "reviewer",
+          "operationId": "createRequest",
+          "method": "POST",
+          "path": "/requests",
+          "expected": 403,
+          "actual": 403,
+          "body": {
+            "error": "forbidden"
+          },
+          "result": "match",
+          "body_ok": true,
+          "state_ok": true,
+          "detail": []
+        },
+        {
+          "role": "observer",
+          "operationId": "createRequest",
+          "method": "POST",
+          "path": "/requests",
+          "expected": 403,
+          "actual": 403,
+          "body": {
+            "error": "forbidden"
+          },
+          "result": "match",
+          "body_ok": true,
+          "state_ok": true,
+          "detail": []
+        },
+        {
+          "role": "author",
+          "operationId": "updateDraft",
+          "method": "PATCH",
+          "path": "/requests/101",
+          "expected": 200,
+          "actual": 200,
+          "body": {
+            "id": 101,
+            "status": "draft",
+            "title": "Printer paper"
+          },
+          "result": "match",
+          "body_ok": true,
+          "state_ok": true,
+          "detail": []
+        },
+        {
+          "role": "reviewer",
+          "operationId": "updateDraft",
+          "method": "PATCH",
+          "path": "/requests/101",
+          "expected": 403,
+          "actual": 403,
+          "body": {
+            "error": "forbidden"
+          },
+          "result": "match",
+          "body_ok": true,
+          "state_ok": true,
+          "detail": []
+        },
+        {
+          "role": "observer",
+          "operationId": "updateDraft",
+          "method": "PATCH",
+          "path": "/requests/101",
+          "expected": 403,
+          "actual": 403,
+          "body": {
+            "error": "forbidden"
+          },
+          "result": "match",
+          "body_ok": true,
+          "state_ok": true,
+          "detail": []
+        },
+        {
+          "role": "author",
+          "operationId": "deleteDraft",
+          "method": "DELETE",
+          "path": "/requests/101",
+          "expected": 204,
+          "actual": 204,
+          "body": null,
+          "result": "match",
+          "body_ok": true,
+          "state_ok": true,
+          "detail": []
+        },
+        {
+          "role": "reviewer",
+          "operationId": "deleteDraft",
+          "method": "DELETE",
+          "path": "/requests/101",
+          "expected": 403,
+          "actual": 403,
+          "body": {
+            "error": "forbidden"
+          },
+          "result": "match",
+          "body_ok": true,
+          "state_ok": true,
+          "detail": []
+        },
+        {
+          "role": "observer",
+          "operationId": "deleteDraft",
+          "method": "DELETE",
+          "path": "/requests/101",
+          "expected": 403,
+          "actual": 403,
+          "body": {
+            "error": "forbidden"
+          },
+          "result": "match",
+          "body_ok": true,
+          "state_ok": true,
+          "detail": []
+        },
+        {
+          "role": "author",
+          "operationId": "submitRequest",
+          "method": "POST",
+          "path": "/requests/101/submit",
+          "expected": 200,
+          "actual": 200,
+          "body": {
+            "id": 101,
+            "status": "submitted",
+            "title": "Office paper"
+          },
+          "result": "match",
+          "body_ok": true,
+          "state_ok": true,
+          "detail": []
+        },
+        {
+          "role": "reviewer",
+          "operationId": "submitRequest",
+          "method": "POST",
+          "path": "/requests/101/submit",
+          "expected": 403,
+          "actual": 403,
+          "body": {
+            "error": "forbidden"
+          },
+          "result": "match",
+          "body_ok": true,
+          "state_ok": true,
+          "detail": []
+        },
+        {
+          "role": "observer",
+          "operationId": "submitRequest",
+          "method": "POST",
+          "path": "/requests/101/submit",
+          "expected": 403,
+          "actual": 403,
+          "body": {
+            "error": "forbidden"
+          },
+          "result": "match",
+          "body_ok": true,
+          "state_ok": true,
+          "detail": []
+        },
+        {
+          "role": "author",
+          "operationId": "approveRequest",
+          "method": "POST",
+          "path": "/requests/102/approve",
+          "expected": 403,
+          "actual": 403,
+          "body": {
+            "error": "forbidden"
+          },
+          "result": "match",
+          "body_ok": true,
+          "state_ok": true,
+          "detail": []
+        },
+        {
+          "role": "reviewer",
+          "operationId": "approveRequest",
+          "method": "POST",
+          "path": "/requests/102/approve",
+          "expected": 200,
+          "actual": 403,
+          "body": {
+            "error": "forbidden"
+          },
+          "result": "access_difference",
+          "body_ok": false,
+          "state_ok": false,
+          "detail": [
+            "Ожидался HTTP 200, получен 403",
+            "Тело ответа отличается от эталона",
+            "Состояние заявок отличается от ожидаемого"
+          ]
+        },
+        {
+          "role": "observer",
+          "operationId": "approveRequest",
+          "method": "POST",
+          "path": "/requests/102/approve",
+          "expected": 403,
+          "actual": 403,
+          "body": {
+            "error": "forbidden"
+          },
+          "result": "match",
+          "body_ok": true,
+          "state_ok": true,
+          "detail": []
+        }
+      ]
+    },
+    {
+      "mode": "changed-expectation",
+      "total": 21,
+      "summary": {
+        "match": 20,
+        "access_difference": 1
+      },
+      "rows": [
+        {
+          "role": "author",
+          "operationId": "listRequests",
+          "method": "GET",
+          "path": "/requests",
+          "expected": 200,
+          "actual": 200,
+          "body": {
+            "items": [
+              {
+                "id": 101,
+                "status": "draft",
+                "title": "Office paper"
+              },
+              {
+                "id": 102,
+                "status": "submitted",
+                "title": "Archive access"
+              }
+            ]
+          },
+          "result": "match",
+          "body_ok": true,
+          "state_ok": true,
+          "detail": []
+        },
+        {
+          "role": "reviewer",
+          "operationId": "listRequests",
+          "method": "GET",
+          "path": "/requests",
+          "expected": 200,
+          "actual": 200,
+          "body": {
+            "items": [
+              {
+                "id": 101,
+                "status": "draft",
+                "title": "Office paper"
+              },
+              {
+                "id": 102,
+                "status": "submitted",
+                "title": "Archive access"
+              }
+            ]
+          },
+          "result": "match",
+          "body_ok": true,
+          "state_ok": true,
+          "detail": []
+        },
+        {
+          "role": "observer",
+          "operationId": "listRequests",
+          "method": "GET",
+          "path": "/requests",
+          "expected": 403,
+          "actual": 200,
+          "body": {
+            "items": [
+              {
+                "id": 101,
+                "status": "draft",
+                "title": "Office paper"
+              },
+              {
+                "id": 102,
+                "status": "submitted",
+                "title": "Archive access"
+              }
+            ]
+          },
+          "result": "access_difference",
+          "body_ok": false,
+          "state_ok": true,
+          "detail": [
+            "Ожидался HTTP 403, получен 200",
+            "Тело ответа отличается от эталона"
+          ]
+        },
+        {
+          "role": "author",
+          "operationId": "getRequest",
+          "method": "GET",
+          "path": "/requests/101",
+          "expected": 200,
+          "actual": 200,
+          "body": {
+            "id": 101,
+            "status": "draft",
+            "title": "Office paper"
+          },
+          "result": "match",
+          "body_ok": true,
+          "state_ok": true,
+          "detail": []
+        },
+        {
+          "role": "reviewer",
+          "operationId": "getRequest",
+          "method": "GET",
+          "path": "/requests/101",
+          "expected": 200,
+          "actual": 200,
+          "body": {
+            "id": 101,
+            "status": "draft",
+            "title": "Office paper"
+          },
+          "result": "match",
+          "body_ok": true,
+          "state_ok": true,
+          "detail": []
+        },
+        {
+          "role": "observer",
+          "operationId": "getRequest",
+          "method": "GET",
+          "path": "/requests/101",
+          "expected": 200,
+          "actual": 200,
+          "body": {
+            "id": 101,
+            "status": "draft",
+            "title": "Office paper"
+          },
+          "result": "match",
+          "body_ok": true,
+          "state_ok": true,
+          "detail": []
+        },
+        {
+          "role": "author",
+          "operationId": "createRequest",
+          "method": "POST",
+          "path": "/requests",
+          "expected": 201,
+          "actual": 201,
+          "body": {
+            "id": 103,
+            "status": "draft",
+            "title": "Training course"
+          },
+          "result": "match",
+          "body_ok": true,
+          "state_ok": true,
+          "detail": []
+        },
+        {
+          "role": "reviewer",
+          "operationId": "createRequest",
+          "method": "POST",
+          "path": "/requests",
+          "expected": 403,
+          "actual": 403,
+          "body": {
+            "error": "forbidden"
+          },
+          "result": "match",
+          "body_ok": true,
+          "state_ok": true,
+          "detail": []
+        },
+        {
+          "role": "observer",
+          "operationId": "createRequest",
+          "method": "POST",
+          "path": "/requests",
+          "expected": 403,
+          "actual": 403,
+          "body": {
+            "error": "forbidden"
+          },
+          "result": "match",
+          "body_ok": true,
+          "state_ok": true,
+          "detail": []
+        },
+        {
+          "role": "author",
+          "operationId": "updateDraft",
+          "method": "PATCH",
+          "path": "/requests/101",
+          "expected": 200,
+          "actual": 200,
+          "body": {
+            "id": 101,
+            "status": "draft",
+            "title": "Printer paper"
+          },
+          "result": "match",
+          "body_ok": true,
+          "state_ok": true,
+          "detail": []
+        },
+        {
+          "role": "reviewer",
+          "operationId": "updateDraft",
+          "method": "PATCH",
+          "path": "/requests/101",
+          "expected": 403,
+          "actual": 403,
+          "body": {
+            "error": "forbidden"
+          },
+          "result": "match",
+          "body_ok": true,
+          "state_ok": true,
+          "detail": []
+        },
+        {
+          "role": "observer",
+          "operationId": "updateDraft",
+          "method": "PATCH",
+          "path": "/requests/101",
+          "expected": 403,
+          "actual": 403,
+          "body": {
+            "error": "forbidden"
+          },
+          "result": "match",
+          "body_ok": true,
+          "state_ok": true,
+          "detail": []
+        },
+        {
+          "role": "author",
+          "operationId": "deleteDraft",
+          "method": "DELETE",
+          "path": "/requests/101",
+          "expected": 204,
+          "actual": 204,
+          "body": null,
+          "result": "match",
+          "body_ok": true,
+          "state_ok": true,
+          "detail": []
+        },
+        {
+          "role": "reviewer",
+          "operationId": "deleteDraft",
+          "method": "DELETE",
+          "path": "/requests/101",
+          "expected": 403,
+          "actual": 403,
+          "body": {
+            "error": "forbidden"
+          },
+          "result": "match",
+          "body_ok": true,
+          "state_ok": true,
+          "detail": []
+        },
+        {
+          "role": "observer",
+          "operationId": "deleteDraft",
+          "method": "DELETE",
+          "path": "/requests/101",
+          "expected": 403,
+          "actual": 403,
+          "body": {
+            "error": "forbidden"
+          },
+          "result": "match",
+          "body_ok": true,
+          "state_ok": true,
+          "detail": []
+        },
+        {
+          "role": "author",
+          "operationId": "submitRequest",
+          "method": "POST",
+          "path": "/requests/101/submit",
+          "expected": 200,
+          "actual": 200,
+          "body": {
+            "id": 101,
+            "status": "submitted",
+            "title": "Office paper"
+          },
+          "result": "match",
+          "body_ok": true,
+          "state_ok": true,
+          "detail": []
+        },
+        {
+          "role": "reviewer",
+          "operationId": "submitRequest",
+          "method": "POST",
+          "path": "/requests/101/submit",
+          "expected": 403,
+          "actual": 403,
+          "body": {
+            "error": "forbidden"
+          },
+          "result": "match",
+          "body_ok": true,
+          "state_ok": true,
+          "detail": []
+        },
+        {
+          "role": "observer",
+          "operationId": "submitRequest",
+          "method": "POST",
+          "path": "/requests/101/submit",
+          "expected": 403,
+          "actual": 403,
+          "body": {
+            "error": "forbidden"
+          },
+          "result": "match",
+          "body_ok": true,
+          "state_ok": true,
+          "detail": []
+        },
+        {
+          "role": "author",
+          "operationId": "approveRequest",
+          "method": "POST",
+          "path": "/requests/102/approve",
+          "expected": 403,
+          "actual": 403,
+          "body": {
+            "error": "forbidden"
+          },
+          "result": "match",
+          "body_ok": true,
+          "state_ok": true,
+          "detail": []
+        },
+        {
+          "role": "reviewer",
+          "operationId": "approveRequest",
+          "method": "POST",
+          "path": "/requests/102/approve",
+          "expected": 200,
+          "actual": 200,
+          "body": {
+            "id": 102,
+            "status": "approved",
+            "title": "Archive access"
+          },
+          "result": "match",
+          "body_ok": true,
+          "state_ok": true,
+          "detail": []
+        },
+        {
+          "role": "observer",
+          "operationId": "approveRequest",
+          "method": "POST",
+          "path": "/requests/102/approve",
+          "expected": 403,
+          "actual": 403,
+          "body": {
+            "error": "forbidden"
+          },
+          "result": "match",
+          "body_ok": true,
+          "state_ok": true,
+          "detail": []
+        }
+      ]
+    },
+    {
+      "mode": "invalid-data",
+      "total": 21,
+      "summary": {
+        "match": 20,
+        "invalid_test_data": 1
+      },
+      "rows": [
+        {
+          "role": "author",
+          "operationId": "listRequests",
+          "method": "GET",
+          "path": "/requests",
+          "expected": 200,
+          "actual": 200,
+          "body": {
+            "items": [
+              {
+                "id": 101,
+                "status": "draft",
+                "title": "Office paper"
+              },
+              {
+                "id": 102,
+                "status": "submitted",
+                "title": "Archive access"
+              }
+            ]
+          },
+          "result": "match",
+          "body_ok": true,
+          "state_ok": true,
+          "detail": []
+        },
+        {
+          "role": "reviewer",
+          "operationId": "listRequests",
+          "method": "GET",
+          "path": "/requests",
+          "expected": 200,
+          "actual": 200,
+          "body": {
+            "items": [
+              {
+                "id": 101,
+                "status": "draft",
+                "title": "Office paper"
+              },
+              {
+                "id": 102,
+                "status": "submitted",
+                "title": "Archive access"
+              }
+            ]
+          },
+          "result": "match",
+          "body_ok": true,
+          "state_ok": true,
+          "detail": []
+        },
+        {
+          "role": "observer",
+          "operationId": "listRequests",
+          "method": "GET",
+          "path": "/requests",
+          "expected": 200,
+          "actual": 200,
+          "body": {
+            "items": [
+              {
+                "id": 101,
+                "status": "draft",
+                "title": "Office paper"
+              },
+              {
+                "id": 102,
+                "status": "submitted",
+                "title": "Archive access"
+              }
+            ]
+          },
+          "result": "match",
+          "body_ok": true,
+          "state_ok": true,
+          "detail": []
+        },
+        {
+          "role": "author",
+          "operationId": "getRequest",
+          "method": "GET",
+          "path": "/requests/101",
+          "expected": 200,
+          "actual": 200,
+          "body": {
+            "id": 101,
+            "status": "draft",
+            "title": "Office paper"
+          },
+          "result": "match",
+          "body_ok": true,
+          "state_ok": true,
+          "detail": []
+        },
+        {
+          "role": "reviewer",
+          "operationId": "getRequest",
+          "method": "GET",
+          "path": "/requests/101",
+          "expected": 200,
+          "actual": 200,
+          "body": {
+            "id": 101,
+            "status": "draft",
+            "title": "Office paper"
+          },
+          "result": "match",
+          "body_ok": true,
+          "state_ok": true,
+          "detail": []
+        },
+        {
+          "role": "observer",
+          "operationId": "getRequest",
+          "method": "GET",
+          "path": "/requests/101",
+          "expected": 200,
+          "actual": 200,
+          "body": {
+            "id": 101,
+            "status": "draft",
+            "title": "Office paper"
+          },
+          "result": "match",
+          "body_ok": true,
+          "state_ok": true,
+          "detail": []
+        },
+        {
+          "role": "author",
+          "operationId": "createRequest",
+          "method": "POST",
+          "path": "/requests",
+          "expected": 201,
+          "actual": 201,
+          "body": {
+            "id": 103,
+            "status": "draft",
+            "title": "Training course"
+          },
+          "result": "match",
+          "body_ok": true,
+          "state_ok": true,
+          "detail": []
+        },
+        {
+          "role": "reviewer",
+          "operationId": "createRequest",
+          "method": "POST",
+          "path": "/requests",
+          "expected": 403,
+          "actual": 403,
+          "body": {
+            "error": "forbidden"
+          },
+          "result": "match",
+          "body_ok": true,
+          "state_ok": true,
+          "detail": []
+        },
+        {
+          "role": "observer",
+          "operationId": "createRequest",
+          "method": "POST",
+          "path": "/requests",
+          "expected": 403,
+          "actual": 403,
+          "body": {
+            "error": "forbidden"
+          },
+          "result": "match",
+          "body_ok": true,
+          "state_ok": true,
+          "detail": []
+        },
+        {
+          "role": "author",
+          "operationId": "updateDraft",
+          "method": "PATCH",
+          "path": "/requests/101",
+          "expected": 200,
+          "actual": 200,
+          "body": {
+            "id": 101,
+            "status": "draft",
+            "title": "Printer paper"
+          },
+          "result": "match",
+          "body_ok": true,
+          "state_ok": true,
+          "detail": []
+        },
+        {
+          "role": "reviewer",
+          "operationId": "updateDraft",
+          "method": "PATCH",
+          "path": "/requests/101",
+          "expected": 403,
+          "actual": 403,
+          "body": {
+            "error": "forbidden"
+          },
+          "result": "match",
+          "body_ok": true,
+          "state_ok": true,
+          "detail": []
+        },
+        {
+          "role": "observer",
+          "operationId": "updateDraft",
+          "method": "PATCH",
+          "path": "/requests/101",
+          "expected": 403,
+          "actual": 403,
+          "body": {
+            "error": "forbidden"
+          },
+          "result": "match",
+          "body_ok": true,
+          "state_ok": true,
+          "detail": []
+        },
+        {
+          "role": "author",
+          "operationId": "deleteDraft",
+          "method": "DELETE",
+          "path": "/requests/101",
+          "expected": 204,
+          "actual": 204,
+          "body": null,
+          "result": "match",
+          "body_ok": true,
+          "state_ok": true,
+          "detail": []
+        },
+        {
+          "role": "reviewer",
+          "operationId": "deleteDraft",
+          "method": "DELETE",
+          "path": "/requests/101",
+          "expected": 403,
+          "actual": 403,
+          "body": {
+            "error": "forbidden"
+          },
+          "result": "match",
+          "body_ok": true,
+          "state_ok": true,
+          "detail": []
+        },
+        {
+          "role": "observer",
+          "operationId": "deleteDraft",
+          "method": "DELETE",
+          "path": "/requests/101",
+          "expected": 403,
+          "actual": 403,
+          "body": {
+            "error": "forbidden"
+          },
+          "result": "match",
+          "body_ok": true,
+          "state_ok": true,
+          "detail": []
+        },
+        {
+          "role": "author",
+          "operationId": "submitRequest",
+          "method": "POST",
+          "path": "/requests/101/submit",
+          "expected": 200,
+          "actual": 200,
+          "body": {
+            "id": 101,
+            "status": "submitted",
+            "title": "Office paper"
+          },
+          "result": "match",
+          "body_ok": true,
+          "state_ok": true,
+          "detail": []
+        },
+        {
+          "role": "reviewer",
+          "operationId": "submitRequest",
+          "method": "POST",
+          "path": "/requests/101/submit",
+          "expected": 403,
+          "actual": 403,
+          "body": {
+            "error": "forbidden"
+          },
+          "result": "match",
+          "body_ok": true,
+          "state_ok": true,
+          "detail": []
+        },
+        {
+          "role": "observer",
+          "operationId": "submitRequest",
+          "method": "POST",
+          "path": "/requests/101/submit",
+          "expected": 403,
+          "actual": 403,
+          "body": {
+            "error": "forbidden"
+          },
+          "result": "match",
+          "body_ok": true,
+          "state_ok": true,
+          "detail": []
+        },
+        {
+          "role": "author",
+          "operationId": "approveRequest",
+          "method": "POST",
+          "path": "/requests/102/approve",
+          "expected": 403,
+          "actual": 403,
+          "body": {
+            "error": "forbidden"
+          },
+          "result": "match",
+          "body_ok": true,
+          "state_ok": true,
+          "detail": []
+        },
+        {
+          "role": "reviewer",
+          "operationId": "approveRequest",
+          "method": "POST",
+          "path": "/requests/101/approve",
+          "expected": 200,
+          "actual": 409,
+          "body": {
+            "error": "invalid_state"
+          },
+          "result": "invalid_test_data",
+          "body_ok": true,
+          "state_ok": true,
+          "detail": [
+            "Подготовлено состояние draft, требуется submitted"
+          ]
+        },
+        {
+          "role": "observer",
+          "operationId": "approveRequest",
+          "method": "POST",
+          "path": "/requests/102/approve",
+          "expected": 403,
+          "actual": 403,
+          "body": {
+            "error": "forbidden"
+          },
+          "result": "match",
+          "body_ok": true,
+          "state_ok": true,
+          "detail": []
+        }
+      ]
+    }
+  ]
+}

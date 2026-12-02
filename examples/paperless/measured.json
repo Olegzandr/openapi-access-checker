@@ -1,0 +1,74 @@
+{
+  "release": "v2.14.7",
+  "commit": "49b658a9447e82326c4dfc9ec4983495533b1ea4",
+  "view": "UnifiedSearchViewSet",
+  "action": "partial_update",
+  "upstream_test": "documents.tests.test_api_permissions.TestApiAuth.test_api_set_doc_permissions",
+  "upstream_test_result": "passed",
+  "cases": [
+    {
+      "case": "owner",
+      "global_permissions": [
+        "documents.change_document",
+        "documents.view_document"
+      ],
+      "object_permissions": [],
+      "before": "Original",
+      "after": "Revised",
+      "event": {
+        "role": "member",
+        "method": "PATCH",
+        "url": "http://testserver/api/documents/1/",
+        "ownership": "own",
+        "grants": [],
+        "status": 200
+      }
+    },
+    {
+      "case": "viewer",
+      "global_permissions": [
+        "documents.change_document",
+        "documents.view_document"
+      ],
+      "object_permissions": [
+        "view_document"
+      ],
+      "before": "Original",
+      "after": "Original",
+      "event": {
+        "role": "member",
+        "method": "PATCH",
+        "url": "http://testserver/api/documents/1/",
+        "ownership": "other",
+        "grants": [
+          "view_document"
+        ],
+        "status": 403
+      }
+    },
+    {
+      "case": "editor",
+      "global_permissions": [
+        "documents.change_document",
+        "documents.view_document"
+      ],
+      "object_permissions": [
+        "change_document",
+        "view_document"
+      ],
+      "before": "Original",
+      "after": "Revised",
+      "event": {
+        "role": "member",
+        "method": "PATCH",
+        "url": "http://testserver/api/documents/1/",
+        "ownership": "other",
+        "grants": [
+          "change_document",
+          "view_document"
+        ],
+        "status": 200
+      }
+    }
+  ]
+}

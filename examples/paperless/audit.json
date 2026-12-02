@@ -1,0 +1,74 @@
+{
+  "service_url": "http://testserver",
+  "summary": {
+    "total_cells": 3,
+    "observed_cells": 3,
+    "missing_cells": 0,
+    "cells_with_differences": 0,
+    "received_observations": 3,
+    "included_observations": 3,
+    "excluded_observations": 0,
+    "match": 3,
+    "access_difference": 0,
+    "response_difference": 0
+  },
+  "interpretation": "Сопоставлены коды ответов. Переход между 2xx и 403 требует проверки причины. Для ячеек без наблюдений результат проверки доступа неизвестен.",
+  "cells": [
+    {
+      "operationId": "partialUpdateDocument",
+      "method": "PATCH",
+      "path": "/api/documents/{id}/",
+      "role": "member",
+      "expected": 200,
+      "ownership": "own",
+      "coverage": "observed",
+      "observations": [
+        {
+          "index": 1,
+          "status": 200,
+          "status_kind": "success",
+          "result": "match"
+        }
+      ]
+    },
+    {
+      "operationId": "partialUpdateDocument",
+      "method": "PATCH",
+      "path": "/api/documents/{id}/",
+      "role": "member",
+      "expected": 200,
+      "ownership": "other",
+      "required_grant": "change_document",
+      "has_grant": true,
+      "coverage": "observed",
+      "observations": [
+        {
+          "index": 3,
+          "status": 200,
+          "status_kind": "success",
+          "result": "match"
+        }
+      ]
+    },
+    {
+      "operationId": "partialUpdateDocument",
+      "method": "PATCH",
+      "path": "/api/documents/{id}/",
+      "role": "member",
+      "expected": 403,
+      "ownership": "other",
+      "required_grant": "change_document",
+      "has_grant": false,
+      "coverage": "observed",
+      "observations": [
+        {
+          "index": 2,
+          "status": 403,
+          "status_kind": "forbidden",
+          "result": "match"
+        }
+      ]
+    }
+  ],
+  "excluded": []
+}

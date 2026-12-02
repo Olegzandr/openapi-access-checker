@@ -1,0 +1,227 @@
+{
+  "observed_cases": [
+    {
+      "actor": "anna",
+      "owner": "anna",
+      "before": {
+        "id": 103,
+        "title": "Original",
+        "status": "draft"
+      },
+      "after": {
+        "id": 103,
+        "title": "Revised",
+        "status": "draft"
+      },
+      "expected": 200,
+      "actual": 200,
+      "body": {
+        "id": 103,
+        "status": "draft",
+        "title": "Revised"
+      },
+      "state_ok": true,
+      "event": {
+        "role": "author",
+        "method": "PATCH",
+        "url": "https://requests.example.test/api/requests/103",
+        "status": 200,
+        "ownership": "own"
+      }
+    },
+    {
+      "actor": "boris",
+      "owner": "boris",
+      "before": {
+        "id": 103,
+        "title": "Original",
+        "status": "draft"
+      },
+      "after": {
+        "id": 103,
+        "title": "Revised",
+        "status": "draft"
+      },
+      "expected": 200,
+      "actual": 200,
+      "body": {
+        "id": 103,
+        "status": "draft",
+        "title": "Revised"
+      },
+      "state_ok": true,
+      "event": {
+        "role": "author",
+        "method": "PATCH",
+        "url": "https://requests.example.test/api/requests/103",
+        "status": 200,
+        "ownership": "own"
+      }
+    },
+    {
+      "actor": "anna",
+      "owner": "boris",
+      "before": {
+        "id": 103,
+        "title": "Original",
+        "status": "draft"
+      },
+      "after": {
+        "id": 103,
+        "title": "Original",
+        "status": "draft"
+      },
+      "expected": 403,
+      "actual": 403,
+      "body": {
+        "error": "forbidden"
+      },
+      "state_ok": true,
+      "event": {
+        "role": "author",
+        "method": "PATCH",
+        "url": "https://requests.example.test/api/requests/103",
+        "status": 403,
+        "ownership": "other"
+      }
+    },
+    {
+      "actor": "boris",
+      "owner": "anna",
+      "before": {
+        "id": 103,
+        "title": "Original",
+        "status": "draft"
+      },
+      "after": {
+        "id": 103,
+        "title": "Original",
+        "status": "draft"
+      },
+      "expected": 403,
+      "actual": 403,
+      "body": {
+        "error": "forbidden"
+      },
+      "state_ok": true,
+      "event": {
+        "role": "author",
+        "method": "PATCH",
+        "url": "https://requests.example.test/api/requests/103",
+        "status": 403,
+        "ownership": "other"
+      }
+    },
+    {
+      "actor": "anna",
+      "owner": "anna",
+      "before": {
+        "id": 103,
+        "title": "Original",
+        "status": "submitted"
+      },
+      "after": {
+        "id": 103,
+        "title": "Original",
+        "status": "submitted"
+      },
+      "expected": 409,
+      "actual": 409,
+      "body": {
+        "error": "invalid_state"
+      },
+      "state_ok": true,
+      "event": {
+        "role": "author",
+        "method": "PATCH",
+        "url": "https://requests.example.test/api/requests/103",
+        "status": 409,
+        "ownership": "own"
+      }
+    }
+  ],
+  "normal": {
+    "old": {
+      "ran": 12,
+      "failures": []
+    },
+    "new": {
+      "ran": 4,
+      "failures": []
+    }
+  },
+  "restricted": {
+    "old": {
+      "ran": 12,
+      "failures": []
+    },
+    "new": {
+      "ran": 4,
+      "failures": [
+        "test_ownership.OwnerIntegrationTests.test_second_author_own"
+      ]
+    }
+  },
+  "restricted_own_draft": {
+    "actor": "boris",
+    "owner": "boris",
+    "before": {
+      "id": 103,
+      "title": "Original",
+      "status": "draft"
+    },
+    "after": {
+      "id": 103,
+      "title": "Original",
+      "status": "draft"
+    },
+    "expected": 200,
+    "actual": 403,
+    "body": {
+      "error": "forbidden"
+    },
+    "state_ok": false,
+    "event": {
+      "role": "author",
+      "method": "PATCH",
+      "url": "https://requests.example.test/api/requests/103",
+      "status": 403,
+      "ownership": "own"
+    }
+  },
+  "simulated_foreign_success": {
+    "matrix.json": {
+      "operationId": "updateDraft",
+      "method": "PATCH",
+      "path": "/requests/{request_id}",
+      "role": "author",
+      "expected": 200,
+      "coverage": "observed",
+      "observations": [
+        {
+          "index": 1,
+          "status": 200,
+          "status_kind": "success",
+          "result": "match"
+        }
+      ]
+    },
+    "matrix_ownership.json": {
+      "operationId": "updateDraft",
+      "method": "PATCH",
+      "path": "/requests/{request_id}",
+      "role": "author",
+      "expected": 403,
+      "ownership": "other",
+      "coverage": "observed",
+      "observations": [
+        {
+          "index": 1,
+          "status": 200,
+          "status_kind": "success",
+          "result": "access_difference"
+        }
+      ]
+    }
+  }
+}

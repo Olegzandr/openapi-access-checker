@@ -1,0 +1,40 @@
+{
+  "observations": [
+    {
+      "role": "booker",
+      "method": "GET",
+      "url": "https://rooms.example.test/meeting/rooms/7",
+      "status": 200
+    },
+    {
+      "role": "viewer",
+      "method": "GET",
+      "url": "https://rooms.example.test/meeting/rooms/8",
+      "status": 200
+    },
+    {
+      "role": "viewer",
+      "method": "POST",
+      "url": "https://rooms.example.test/meeting/rooms/8/bookings",
+      "status": 403
+    },
+    {
+      "role": "booker",
+      "method": "POST",
+      "url": "https://rooms.example.test/meeting/rooms/8/bookings",
+      "status": 201
+    },
+    {
+      "role": "booker",
+      "method": "POST",
+      "url": "https://rooms.example.test/meeting/rooms/8/bookings",
+      "status": 409
+    },
+    {
+      "role": "booker",
+      "method": "DELETE",
+      "url": "https://rooms.example.test/meeting/bookings/502",
+      "status": 204
+    }
+  ]
+}
